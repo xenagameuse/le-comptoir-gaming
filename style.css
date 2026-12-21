@@ -1,0 +1,1926 @@
+:root {
+    --background: #0d0915;
+    --panel: #1c1329;
+    --pink: #ff269b;
+    --purple: #9146ff;
+    --orange: #ff9838;
+    --text: #ffffff;
+    --muted: #bcb2ce;
+    --gradient: linear-gradient(135deg, #9146ff, #ff269b, #ff9838);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* MENU PRINCIPAL */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: #130c20;
+    border-bottom: 1px solid #9146ff55;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 12px #ff269b80);
+}
+
+.brand h1 {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.brand span {
+    color: var(--pink);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--muted);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--pink);
+}
+
+/* BANNIÈRE D'ACCUEIL */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 25px;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, #9146ff30, transparent 55%),
+        radial-gradient(ellipse at 80% 60%, #ff269b25, transparent 55%),
+        linear-gradient(180deg, #1a102a, #0d0915);
+}
+
+.hero-badge {
+    border: 1px solid #9146ff80;
+    border-radius: 30px;
+    background: #9146ff15;
+    padding: 8px 20px;
+    color: #d7b6ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.hero h2 span {
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+    margin: 25px 0 35px;
+}
+
+.hero-button {
+    background: var(--gradient);
+    padding: 15px 32px;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 5px 30px #ff269b30;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 35px #ff269b65;
+}
+
+/* SECTIONS */
+
+.section {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 5%;
+    scroll-margin-top: 120px;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* CARTES DES JEUX */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--panel);
+    border: 1px solid #9146ff40;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 30px #ff269b20;
+}
+
+.game-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.game-card-content {
+    padding: 20px;
+}
+
+.game-card-content h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.game-card-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ACTUALITÉS */
+
+#liste-actualites {
+    display: grid;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.news-card {
+    background: var(--panel);
+    border: 1px solid #9146ff40;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+/* PIED DE PAGE */
+
+footer {
+    background: #130c20;
+    border-top: 1px solid #9146ff55;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+footer img {
+    width: 85px;
+    margin-bottom: 15px;
+}
+
+footer h2 {
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-links a {
+    background: var(--panel);
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+    padding: 10px 25px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--purple);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* VERSION TÉLÉPHONE */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 15px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .brand h1 {
+        font-size: 20px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 60px 20px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 40px 20px;
+        scroll-margin-top: 180px;
+    }
+
+    .section h2 {
+        font-size: 25px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* PAGE DÉDIÉE AUX JEUX */
+
+.game-hero {
+    position: relative;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 8%;
+    background-color: #1c1329;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid #9146ff55;
+}
+
+.game-hero-content {
+    position: relative;
+    max-width: 900px;
+}
+
+.game-hero h2 {
+    font-size: clamp(32px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 4px 20px #000000;
+    margin-bottom: 15px;
+}
+
+.game-hero p {
+    font-size: 18px;
+    color: #e5dcef;
+    max-width: 700px;
+}
+
+/* BOUTON RETOUR */
+
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 8%;
+    background: #130c20dd;
+    border: 1px solid #9146ff80;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: var(--purple);
+}
+
+/* MENU DU JEU */
+
+.game-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 20px;
+    background: #130c20;
+    border-bottom: 1px solid #9146ff40;
+}
+
+.game-navigation a {
+    padding: 12px 30px;
+    background: var(--panel);
+    border: 1px solid #9146ff60;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.game-navigation a:hover {
+    background: var(--gradient);
+    border-color: transparent;
+    transform: translateY(-3px);
+}
+
+/* CONTENU DES JEUX */
+
+#liste-tutoriels,
+#liste-videos,
+#liste-informations {
+    margin-top: 25px;
+}
+
+#liste-tutoriels > p,
+#liste-videos > p,
+#liste-informations > p {
+    color: var(--muted);
+}
+
+/* VERSION TÉLÉPHONE */
+
+@media (max-width: 768px) {
+
+    .game-hero {
+        min-height: 350px;
+        padding: 100px 25px 35px;
+    }
+
+    .back-button {
+        top: 20px;
+        left: 25px;
+    }
+
+    .game-hero p {
+        font-size: 15px;
+    }
+
+    .game-navigation {
+        gap: 10px;
+    }
+
+    .game-navigation a {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
+/* GRILLE DES GUIDES */
+
+#guide-content {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* VERSION TABLETTE */
+
+@media (max-width: 1100px) {
+    #guide-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* VERSION TÉLÉPHONE */
+
+@media (max-width: 600px) {
+    #guide-content {
+        grid-template-columns: 1fr;
+    }
+}
+/* INFORMATIONS DES MAPS */
+
+.map-informations {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.map-info-card {
+    background: var(--panel);
+    border: 1px solid #9146ff60;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.map-info-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-4px);
+}
+
+.map-info-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.map-info-card p {
+    color: var(--pink);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* PLAN DE LA MAP */
+
+.map-plan-container {
+    background: var(--panel);
+    border: 1px solid #9146ff60;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.map-plan-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    cursor: zoom-in;
+}
+
+/* VERSION TÉLÉPHONE */
+
+@media (max-width: 768px) {
+    .map-informations {
+        grid-template-columns: 1fr;
+    }
+
+    .map-plan-container {
+        padding: 10px;
+    }
+}
+/* DESIGN DE LA PAGE STUDIO */
+
+#studio-hero {
+    min-height: 380px;
+    background:
+        radial-gradient(ellipse at 20% 30%, #9146ff40, transparent 55%),
+        radial-gradient(ellipse at 80% 60%, #ff269b30, transparent 55%),
+        linear-gradient(180deg, #1c1329, #0d0915);
+    border-bottom: 1px solid #9146ff60;
+}
+
+#studio-hero .game-hero-content {
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.studio-logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px #9146ff80);
+}
+
+#studio-title {
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 900;
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+#studio-description {
+    color: var(--muted);
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+#studio-actualites {
+    background: var(--panel);
+    border: 1px solid #9146ff40;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    color: var(--muted);
+}
+
+@media (max-width: 768px) {
+    #studio-hero {
+        min-height: 320px;
+    }
+
+    .studio-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    #studio-description {
+        font-size: 16px;
+    }
+}
+/* CORRECTION DU DESIGN EDEN STUDIO */
+
+#studio-hero .game-hero-content {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#studio-title {
+    background: linear-gradient(90deg, #9146ff, #ff269b, #ff9838);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+#studio-description {
+    max-width: none;
+    text-align: center;
+}
+/* DESIGN AVIS ET EVALUATIONS */
+
+.avis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.avis-card {
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.avis-card:hover {
+    transform: translateY(-5px);
+}
+
+.avis-officiel {
+    border: 1px solid #ff269b80;
+    box-shadow: 0 0 25px #ff269b15;
+}
+
+.avis-communaute {
+    border: 1px solid #9146ff80;
+    box-shadow: 0 0 25px #9146ff15;
+}
+
+.avis-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.avis-icone {
+    font-size: 55px;
+    height: 90px;
+    margin-bottom: 15px;
+}
+
+.avis-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.avis-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.note-globale {
+    font-size: 48px;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.avis-officiel .note-globale {
+    color: var(--pink);
+}
+
+.avis-communaute .note-globale {
+    color: #b98aff;
+}
+
+/* TABLEAU DES CRITERES */
+
+.avis-details {
+    background: var(--panel);
+    border: 1px solid #9146ff60;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.avis-details h3 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.avis-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.avis-table th,
+.avis-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #9146ff30;
+    text-align: center;
+}
+
+.avis-table th:first-child,
+.avis-table td:first-child {
+    text-align: left;
+}
+
+.avis-table th {
+    background: #130c20;
+}
+
+.avis-table th:nth-child(2),
+.avis-table td:nth-child(2) {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.avis-table th:nth-child(3),
+.avis-table td:nth-child(3) {
+    color: #b98aff;
+    font-weight: bold;
+}
+
+.avis-table tbody tr:hover {
+    background: #9146ff10;
+}
+
+/* BOUTON DONNER MON AVIS */
+
+.bouton-avis {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: var(--gradient);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.bouton-avis:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bouton-avis:not(:disabled):hover {
+    box-shadow: 0 0 25px #ff269b60;
+}
+
+/* COMMENTAIRES */
+
+.avis-commentaires {
+    background: var(--panel);
+    border: 1px solid #9146ff60;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.avis-commentaires h3 {
+    margin-bottom: 15px;
+}
+
+.avis-commentaires p {
+    color: var(--muted);
+}
+
+/* COMPATIBILITE MOBILE */
+
+@media (max-width: 768px) {
+    .avis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .avis-details {
+        padding: 15px;
+    }
+
+    .avis-table th,
+    .avis-table td {
+        padding: 12px 6px;
+        font-size: 12px;
+    }
+
+    .note-globale {
+        font-size: 40px;
+    }
+}
+/* DESIGN DU FORMULAIRE COMMUNAUTAIRE */
+
+.formulaire-avis {
+    background: var(--panel);
+    border: 1px solid #9146ff80;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 25px #9146ff15;
+}
+
+.formulaire-avis[hidden] {
+    display: none;
+}
+
+.formulaire-avis > h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.formulaire-avis > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.critere-notation {
+    display: grid;
+    grid-template-columns: 220px 1fr 85px;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #9146ff30;
+}
+
+.critere-notation label {
+    font-weight: bold;
+}
+
+.critere-notation input[type="range"] {
+    width: 100%;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.critere-notation output {
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* MOYENNE DU VISITEUR */
+
+.moyenne-visiteur {
+    background: #130c20;
+    border: 1px solid #ff269b60;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.moyenne-visiteur h3 {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+#moyenne-visiteur {
+    display: block;
+    font-size: 45px;
+    font-weight: 900;
+    color: var(--pink);
+    margin-top: 10px;
+}
+
+/* COMMENTAIRE DU VISITEUR */
+
+#commentaire-avis {
+    display: block;
+    width: 100%;
+    background: #130c20;
+    border: 1px solid #9146ff60;
+    border-radius: 12px;
+    color: white;
+    padding: 15px;
+    margin: 15px 0 25px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#commentaire-avis:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 15px #ff269b20;
+}
+
+.formulaire-avis .bouton-avis {
+    margin-bottom: 0;
+}
+
+/* COMPATIBILITE MOBILE */
+
+@media (max-width: 768px) {
+
+    .formulaire-avis {
+        padding: 20px;
+    }
+
+    .critere-notation {
+        grid-template-columns: 1fr 70px;
+        gap: 10px;
+    }
+
+    .critere-notation label {
+        grid-column: 1 / -1;
+    }
+
+    #moyenne-visiteur {
+        font-size: 35px;
+    }
+}
+/* =========================================
+   CLASSEUR GAMING XENA & NARKO
+========================================= */
+
+.classeur-gaming {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    width: 90%;
+    max-width: 1800px;
+    margin: 60px auto 80px;
+    padding: 14px;
+    padding-right: 65px;
+    background: linear-gradient(145deg, #21132f, #09060f);
+    border: 2px solid #9146ff;
+    border-radius: 18px;
+    box-shadow:
+        0 0 30px #9146ff35,
+        0 20px 50px #00000080;
+    perspective: 2000px;
+}
+
+/* COUVERTURE DU CLASSEUR */
+
+.classeur-couverture {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    min-height: 650px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #9146ff25,
+            transparent 70%
+        ),
+        linear-gradient(135deg, #241333, #100a19);
+    border: 1px solid #9146ff50;
+    border-radius: 10px 0 0 10px;
+    box-shadow: inset -15px 0 25px #00000060;
+}
+
+.classeur-couverture img {
+    width: 80%;
+    max-width: 220px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 20px #ff269b70);
+}
+
+.classeur-couverture span {
+    color: #ff269b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.classeur-couverture h2 {
+    font-size: clamp(22px, 2.5vw, 36px);
+    margin: 15px 0;
+    background: linear-gradient(
+        135deg,
+        #9146ff,
+        #ff269b,
+        #ff9838
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.classeur-couverture p {
+    color: #bcb2ce;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* ANNEAUX METALLIQUES */
+
+.classeur-anneaux {
+    position: absolute;
+    top: 45px;
+    bottom: 115px;
+    left: calc(50% - 46.5px);
+    width: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.classeur-anneaux span {
+    display: block;
+    width: 42px;
+    height: 19px;
+    border: 5px solid #a9a9b5;
+    border-top-color: #eeeeff;
+    border-bottom-color: #555260;
+    border-radius: 50%;
+    box-shadow:
+        0 4px 5px #00000090,
+        inset 0 2px 3px #00000080;
+}
+
+/* FEUILLES DU CLASSEUR */
+
+.classeur-pages {
+    position: relative;
+    min-width: 0;
+    min-height: 650px;
+    background: #1c1329;
+    border: 1px solid #9146ff40;
+    border-radius: 0 10px 10px 0;
+    box-shadow:
+        4px 4px 0 #59436d,
+        8px 8px 0 #3b2b4c,
+        12px 12px 0 #281c35;
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+.classeur-pages > .section {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 650px;
+    margin: 0;
+    padding: 35px 30px 35px 45px;
+    background: linear-gradient(
+        90deg,
+        #130c20,
+        #211630 6%,
+        #1c1329 100%
+    );
+    border-radius: 0 10px 10px 0;
+    transform-origin: left center;
+}
+
+.classeur-pages > .section[hidden] {
+    display: none !important;
+}
+
+.classeur-pages > .section > h2 {
+    font-size: clamp(22px, 2.5vw, 32px);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #9146ff60;
+}
+
+/* CARTES DES GUIDES ET VIDEOS */
+
+.classeur-pages .games-grid {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(210px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+/* INTERCALAIRES COLORES */
+
+.classeur-intercalaires {
+    position: absolute;
+    top: 35px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 25;
+}
+
+.intercalaire {
+    width: 48px;
+    height: 140px;
+    padding: 10px;
+    border: none;
+    border-radius: 0 12px 12px 0;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.intercalaire[data-page="tutoriels"] {
+    background: linear-gradient(#a855f7, #6923ba);
+}
+
+.intercalaire[data-page="videos"] {
+    background: linear-gradient(#ff269b, #b91670);
+}
+
+.intercalaire[data-page="informations"] {
+    background: linear-gradient(#1685b5, #155e91);
+}
+
+.intercalaire[data-page="avis"] {
+    background: linear-gradient(#c45c12, #a43e0a);
+}
+
+.intercalaire:hover,
+.intercalaire.actif {
+    opacity: 1;
+    transform: translateX(5px);
+    box-shadow: 0 0 15px #ffffff35;
+}
+
+/* BOUTONS DE NAVIGATION */
+
+.classeur-navigation {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 10px 10px;
+    margin-top: 15px;
+}
+
+.classeur-navigation button {
+    background: linear-gradient(
+        135deg,
+        #9146ff,
+        #c4238d
+    );
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.classeur-navigation button:hover:not(:disabled) {
+    box-shadow: 0 0 20px #ff269b60;
+    transform: translateY(-2px);
+}
+
+.classeur-navigation button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#classeur-pagination {
+    color: #bcb2ce;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* VERSION TELEPHONE ET TABLETTE */
+
+@media (max-width: 768px),
+       (max-width: 1024px) and (orientation: portrait) {
+
+    .classeur-gaming {
+        width: 96%;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px;
+        margin: 30px auto;
+    }
+
+    .classeur-couverture {
+        min-height: auto;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .classeur-couverture img {
+        width: 100px;
+        margin-bottom: 15px;
+    }
+
+    .classeur-anneaux {
+        display: none;
+    }
+
+    .classeur-intercalaires {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin: 15px 0 8px;
+    }
+
+    .intercalaire {
+        writing-mode: horizontal-tb;
+        width: 100%;
+        height: auto;
+        min-height: 55px;
+        border-radius: 8px;
+        font-size: 11px;
+    }
+
+    .intercalaire:hover,
+    .intercalaire.actif {
+        transform: none;
+    }
+
+    .classeur-pages {
+        min-height: 450px;
+        box-shadow: 3px 4px 0 #59436d;
+    }
+
+    .classeur-pages > .section {
+        min-height: 450px;
+        padding: 25px 15px;
+    }
+
+    .classeur-navigation {
+        gap: 8px;
+        padding: 15px 0;
+    }
+
+    .classeur-navigation button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    #classeur-pagination {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .classeur-pages .avis-details {
+        overflow-x: auto;
+    }
+}
+/* =========================================
+   CLASSEUR - DIMENSIONS UNIFORMES
+========================================= */
+
+@media (min-width: 901px) {
+
+    .classeur-gaming {
+        --hauteur-feuille: 1450px;
+    }
+
+    .classeur-couverture,
+    .classeur-pages {
+        height: var(--hauteur-feuille);
+        min-height: var(--hauteur-feuille);
+    }
+
+    .classeur-pages > .section {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #9146ff #1c1329;
+    }
+
+}
+/* =========================================
+   CLASSEUR - UN GUIDE EN PLEINE PAGE
+========================================= */
+
+.grille-une-feuille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.grille-une-feuille > .game-card[hidden] {
+    display: none !important;
+}
+
+.grille-une-feuille > .game-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.grille-une-feuille > .game-card:hover {
+    transform: none;
+}
+
+.grille-une-feuille .game-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.grille-une-feuille .game-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 40px;
+    gap: 15px;
+}
+
+.grille-une-feuille .game-card-content h3 {
+    font-size: clamp(26px, 3vw, 42px);
+}
+
+.grille-une-feuille .game-card-content p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.grille-une-feuille .game-card-content a {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (min-width: 901px) {
+
+    .classeur-pages > .section:has(.grille-une-feuille:not(:empty)) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .classeur-pages .grille-une-feuille {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .grille-une-feuille > .game-card {
+        height: 100%;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .grille-une-feuille .game-card-content {
+        padding: 20px;
+    }
+
+}
+/* =========================================
+   CLASSEUR DES ENTITES - PHASMOPHOBIA
+========================================= */
+
+#classeur-entites {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    width: 90%;
+    max-width: 1500px;
+    margin: 60px auto 80px;
+    padding: 14px;
+    background: linear-gradient(145deg, #21132f, #09060f);
+    border: 2px solid #9146ff;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #9146ff35;
+}
+
+#classeur-entites[hidden] {
+    display: none;
+}
+
+/* LES DEUX FEUILLES */
+
+.entites-sommaire,
+.entites-feuille {
+    min-width: 0;
+    min-height: 1000px;
+    aspect-ratio: 210 / 297;
+    padding: 40px;
+    background: #1c1529;
+    border: 1px solid #9146ff40;
+    border-radius: 10px;
+}
+
+/* SOMMAIRE */
+
+.entites-sommaire {
+    text-align: center;
+    background: linear-gradient(145deg, #21132f, #130d1c);
+}
+
+.entites-sommaire img {
+    width: 130px;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 20px #ff269b60);
+    margin-bottom: 20px;
+}
+
+.entites-sommaire h2 {
+    font-size: 30px;
+    color: #ff269b;
+}
+
+.entites-sommaire p {
+    color: #bcb2ce;
+    margin: 10px 0 25px;
+}
+
+#liste-entites {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#liste-entites button {
+    padding: 8px;
+    background: #251936;
+    color: white;
+    border: 1px solid #9146ff50;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#liste-entites button:hover,
+#liste-entites button.actif {
+    background: linear-gradient(135deg, #9146ff, #ff269b);
+}
+
+/* ANNEAUX METALLIQUES */
+
+.entites-anneaux {
+    position: absolute;
+    top: 45px;
+    bottom: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.entites-anneaux span {
+    display: block;
+    width: 42px;
+    height: 19px;
+    border: 5px solid #a9a9b5;
+    border-top-color: #eeeeff;
+    border-bottom-color: #555260;
+    border-radius: 50%;
+    box-shadow: 0 5px 8px #00000080;
+}
+
+/* FEUILLE DE DROITE */
+
+.entites-feuille {
+    box-shadow: 5px 5px 0 #30243f,
+                10px 10px 0 #21182d;
+}
+
+#fiche-entite h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #9146ff60;
+    padding-bottom: 20px;
+}
+
+/* NAVIGATION */
+
+.entites-navigation {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 30px 10px 10px;
+}
+
+.entites-navigation button {
+    background: linear-gradient(135deg, #9146ff, #c91c88);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.entites-navigation button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+#entites-pagination {
+    color: #bcb2ce;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 768px) {
+    #classeur-entites {
+        grid-template-columns: 1fr;
+    }
+
+    .entites-sommaire,
+    .entites-feuille {
+        aspect-ratio: auto;
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .entites-anneaux {
+        display: none;
+    }
+
+    .entites-navigation {
+        flex-wrap: wrap;
+    }
+}
+.entites-sommaire {
+    overflow-y: auto;
+}
+/* CENTRAGE DE LA FICHE ENTITE */
+
+.entites-feuille {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#fiche-entite {
+    width: 100%;
+}
+
+#fiche-entite h2 {
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+#fiche-entite h3 {
+    font-size: 24px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+#fiche-entite p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #bcb2ce;
+}
+/* CRIS DE LA BANSHEE */
+
+.banshee-audio {
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(145deg, #251936, #130d1c);
+    border: 1px solid #9146ff80;
+    border-radius: 15px;
+}
+
+#fiche-entite .banshee-audio h3 {
+    color: #ff269b;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.banshee-audio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 20px;
+    padding: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #9146ff #130d1c;
+}
+
+.banshee-audio-card {
+    min-width: 0;
+    padding: 10px;
+    background: #1c1329;
+    border: 1px solid #9146ff50;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.banshee-audio-card:hover {
+    border-color: #ff269b;
+    box-shadow: 0 0 12px #ff269b40;
+}
+
+.banshee-audio-card span {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.banshee-audio-card audio {
+    display: block;
+    width: 100%;
+    height: 32px;
+    color-scheme: dark;
+}
+
+@media (max-width: 768px) {
+    .banshee-audio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* CORRECTION DE LA FICHE BANSHEE */
+
+.entites-feuille:has(.banshee-audio) {
+    justify-content: flex-start;
+}
+
+#fiche-entite:has(.banshee-audio) {
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9146ff #130d1c;
+}
+
+#fiche-entite:has(.banshee-audio) h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+#fiche-entite:has(.banshee-audio) p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.banshee-audio {
+    margin-top: 20px;
+    padding: 12px;
+}
+
+.banshee-audio-grid {
+    max-height: 200px;
+    gap: 8px;
+}
+/* CENTRAGE DES CARTES DE TUTORIELS */
+
+#liste-tutoriels.grille-une-feuille .game-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#liste-tutoriels.grille-une-feuille .game-card-content {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+/* GUIDE DES ENTITES INTEGRE AU CLASSEUR PRINCIPAL */
+
+#classeur-gaming [hidden] {
+    display: none !important;
+}
+
+#sommaire-entites-integre {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: center;
+    padding: 15px;
+}
+
+#sommaire-entites-integre h2 {
+    color: #ff269b;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+#sommaire-entites-integre p {
+    color: #bcb2ce;
+    margin-bottom: 25px;
+}
+
+#retour-guides {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #9146ff, #ff269b);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#guide-entites-integre {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    text-align: center;
+    padding: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: #9146ff #130d1c;
+}
+
+#guide-entites-integre #fiche-entite {
+    width: 100%;
+}
+/* AUTHENTIFICATION DISCORD */
+
+.auth-discord {
+    text-align: center;
+    padding: 15px;
+    margin: 15px 0;
+    background: rgba(88, 101, 242, 0.08);
+    border: 1px solid rgba(88, 101, 242, 0.4);
+    border-radius: 12px;
+}
+
+.bouton-discord {
+    background: #5865F2;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(88, 101, 242, 0.4);
+    transition: 0.3s ease;
+}
+
+.bouton-discord:hover {
+    background: #4752C4;
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(88, 101, 242, 0.7);
+}
+/* ========================================
+   COMMENTAIRES DE LA COMMUNAUTE
+======================================== */
+
+#liste-commentaires {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.commentaire-communaute {
+    padding: 20px;
+    background: linear-gradient(
+        135deg,
+        #241831,
+        #171021
+    );
+    border: 1px solid #49335f;
+    border-left: 3px solid #9146ff;
+    border-radius: 14px;
+    transition: 0.2s ease;
+}
+
+.commentaire-communaute:hover {
+    border-color: #9146ff;
+    box-shadow: 0 0 15px #9146ff22;
+}
+
+.commentaire-communaute h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #d6b5ff;
+}
+
+.commentaire-note {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #9146ff22;
+    border-radius: 8px;
+    color: #c49aff;
+    font-size: 16px;
+}
+
+.commentaire-communaute p {
+    margin: 15px 0 0;
+    color: #e5dff0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .commentaire-communaute {
+        padding: 15px;
+    }
+}
+/* ========================================
+   CLASSEUR RESPONSIVE - PC
+======================================== */
+
+@media (min-width: 1025px) {
+
+    .classeur-gaming {
+        --hauteur-page: clamp(320px, calc(100dvh - 260px), 850px);
+        margin: 25px auto 40px;
+    }
+
+    .classeur-couverture,
+    .classeur-pages {
+        box-sizing: border-box;
+        height: var(--hauteur-page);
+        min-height: 0;
+    }
+
+    .classeur-pages > .section {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 25px 30px 25px 45px;
+    }
+
+    .classeur-couverture img {
+        max-width: 180px;
+        margin-bottom: 20px;
+    }
+
+}
+/* ========================================
+   CLASSEUR RESPONSIVE - TABLETTE
+======================================== */
+
+@media (min-width: 769px) and (max-width: 1024px)
+       and (orientation: landscape) {
+
+    .classeur-gaming {
+        --hauteur-page: clamp(280px, calc(100dvh - 220px), 700px);
+        width: 96%;
+        margin: 20px auto 30px;
+        padding-right: 55px;
+    }
+
+    .classeur-couverture,
+    .classeur-pages {
+        box-sizing: border-box;
+        height: var(--hauteur-page);
+        min-height: 0;
+    }
+
+    .classeur-pages > .section {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .classeur-couverture img {
+        max-width: 140px;
+        margin-bottom: 15px;
+    }
+
+}
+/* OPTIMISATION RESPONSIVE DU CLASSEUR */
+
+/* TABLETTE PORTRAIT ET SMARTPHONE */
+@media (max-width: 900px) {
+
+    .classeur-gaming .classeur-couverture {
+        min-height: 0;
+        height: auto;
+        padding: 18px 12px;
+    }
+
+    .classeur-couverture img {
+        width: 75px;
+        margin-bottom: 10px;
+    }
+
+    .classeur-couverture h2 {
+        font-size: 22px;
+        margin: 8px 0;
+    }
+}
+
+/* TABLETTE PAYSAGE */
+@media (min-width: 901px) and (max-width: 1200px) {
+
+    .classeur-intercalaires {
+        gap: 6px;
+    }
+
+    .classeur-intercalaires .intercalaire {
+        height: clamp(70px, 13vh, 105px);
+        min-height: 0;
+        font-size: 10px;
+    }
+}

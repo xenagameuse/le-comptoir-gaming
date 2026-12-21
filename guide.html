@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guide Phasmophobia - Le Comptoir Gaming</title>
+
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="assets/logo.png" alt="Logo Xena & Narko">
+
+            <div>
+                <h1>Le Comptoir Gaming</h1>
+                <span>Xena & Narko</span>
+            </div>
+
+        </a>
+
+        <nav class="navigation">
+
+            <a href="index.html">Accueil</a>
+            <a href="index.html#jeux">Nos jeux</a>
+            <a href="index.html#actualites">Actualités</a>
+            <a href="index.html#reseaux">Nos réseaux</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="game-hero" id="guide-hero">
+
+            <a href="jeu.html?id=phasmophobia#tutoriels" class="back-button">
+                ← Retour aux guides Phasmophobia
+            </a>
+
+            <div class="game-hero-content">
+
+                <h2 id="guide-title"></h2>
+
+                <p id="guide-description"></p>
+
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <h2 id="guide-section-title">Contenu du guide</h2>
+
+            <div id="guide-content" class="games-grid">
+
+                <p>Le contenu du guide sera bientôt disponible.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <img src="assets/logo.png" alt="Xena & Narko">
+
+        <h2>Rejoins notre communauté</h2>
+
+        <div class="social-links">
+
+            <a href="index.html#reseaux">Nos réseaux sociaux</a>
+
+        </div>
+
+        <p>© 2026 Le Comptoir Gaming Xena & Narko</p>
+
+    </footer>
+
+<script>
+    if (new URLSearchParams(window.location.search).get("id") === "entites") {
+        window.location.replace("jeu.html?id=phasmophobia&guide=entites#tutoriels");
+    }
+</script>
+</body>
+
+</html>

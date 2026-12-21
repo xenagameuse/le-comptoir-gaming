@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration - Le Comptoir Gaming</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <img src="assets/logo.png" alt="Xena & Narko">
+
+        <div>
+            <h1>Administration</h1>
+            <p>Le Comptoir Gaming Xena & Narko</p>
+        </div>
+
+        <a href="index.html">← Retour au site</a>
+
+    </header>
+
+    <main class="admin-container">
+
+        <section id="admin-connexion">
+
+            <h2>🔒 Espace privé</h2>
+
+            <p id="admin-statut">
+                Vérification des autorisations...
+            </p>
+
+            <button id="admin-login" hidden>
+                Se connecter avec Discord
+            </button>
+
+        </section>
+
+        <section id="admin-dashboard" hidden>
+
+            <div class="admin-bienvenue">
+
+                <h2>Tableau de bord</h2>
+
+                <p id="admin-pseudo"></p>
+
+                <button id="admin-logout">
+                    Se déconnecter
+                </button>
+
+            </div>
+
+            <div class="admin-statistiques">
+
+                <div class="admin-stat">
+                    <h3>⏳ En attente</h3>
+                    <strong id="total-attente">—</strong>
+                </div>
+
+                <div class="admin-stat">
+                    <h3>✅ Approuvées</h3>
+                    <strong id="total-approuvees">—</strong>
+                </div>
+
+                <div class="admin-stat">
+                    <h3>❌ Refusées</h3>
+                    <strong id="total-refusees">—</strong>
+                </div>
+
+            </div>
+
+            <div class="admin-filtres">
+
+                <button data-statut="en_attente">
+                    En attente
+                </button>
+
+                <button data-statut="approuve">
+                    Approuvées
+                </button>
+
+                <button data-statut="refuse">
+                    Refusées
+                </button>
+
+            </div>
+
+            <section class="admin-evaluations">
+
+                <h2>Gestion des évaluations</h2>
+
+                <div id="liste-evaluations"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

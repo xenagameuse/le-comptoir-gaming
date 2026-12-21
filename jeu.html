@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Le Comptoir Gaming - Xena & Narko</title>
+
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="supabase.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+            <img src="assets/logo.png" alt="Logo Xena & Narko">
+
+            <div>
+                <h1>Le Comptoir Gaming</h1>
+                <span>Xena & Narko</span>
+            </div>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#jeux">Nos jeux</a>
+            <a href="index.html#actualites">Actualités</a>
+            <a href="index.html#reseaux">Nos réseaux</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="game-hero" id="game-hero">
+
+            <a href="index.html#jeux" class="back-button">
+                ← Retour aux jeux
+            </a>
+
+            <div class="game-hero-content">
+
+                <h2 id="game-title"></h2>
+
+                <p id="game-description"></p>
+
+            </div>
+
+        </section>
+
+        <!-- CLASSEUR GAMING INTERACTIF -->
+
+<div class="classeur-gaming" id="classeur-gaming">
+
+    <div class="classeur-couverture">
+
+        <img src="assets/logo.png" alt="Xena & Narko">
+
+        <span>LE COMPTOIR GAMING</span>
+
+        <h2 id="classeur-titre">Le classeur du joueur</h2>
+
+        <p>GUIDES • VIDÉOS • ACTUALITÉS • AVIS</p>
+        <div id="sommaire-entites-integre" hidden>
+
+    <h2>Guide des Entités</h2>
+
+    <p>Les 30 entités de Phasmophobia</p>
+
+    <div id="liste-entites"></div>
+
+    <button type="button" id="retour-guides">
+        ← Retour aux guides
+    </button>
+
+</div>
+
+    </div>
+
+    <div class="classeur-anneaux" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="classeur-intercalaires">
+
+        <button type="button" class="intercalaire actif"
+                data-page="tutoriels">
+            📚 Tutoriels &amp; astuces
+        </button>
+
+        <button type="button" class="intercalaire"
+                data-page="videos">
+            🎬 Nos vidéos YouTube
+        </button>
+
+        <button type="button" class="intercalaire"
+                data-page="informations">
+            📰 Informations &amp; actualités
+        </button>
+
+        <button type="button" class="intercalaire"
+                data-page="avis">
+            ⭐ Avis &amp; évaluations
+        </button>
+
+    </nav>
+
+    <div class="classeur-pages" id="classeur-pages">
+
+        <section id="tutoriels" class="section">
+
+            <h2>📚 Tutoriels et astuces</h2>
+
+            <div id="liste-tutoriels" class="games-grid">
+    <p>Les tutoriels seront bientôt disponibles.</p>
+</div>
+
+<div id="guide-entites-integre" hidden>
+    <div id="fiche-entite"></div>
+</div>
+
+        </section>
+
+        <section id="videos" class="section">
+
+            <h2>🎬 Nos vidéos YouTube</h2>
+
+            <div id="liste-videos" class="games-grid">
+                <p>Les vidéos seront bientôt disponibles.</p>
+            </div>
+
+        </section>
+
+        <section id="informations" class="section">
+
+            <h2>📰 Informations et actualités</h2>
+
+            <div id="liste-informations">
+                <p>Les informations seront bientôt disponibles.</p>
+            </div>
+
+        </section>
+
+    <!-- AVIS ET EVALUATIONS -->
+
+<section id="avis" class="section">
+
+    <h2>⭐ Avis &amp; évaluations</h2>
+
+    <p>Découvrez notre avis officiel et les évaluations de la communauté.</p>
+
+    <div id="liste-avis">
+
+    <!-- NOTES GLOBALES -->
+
+    <div class="avis-grid">
+
+        <div class="avis-card avis-officiel">
+            <img src="assets/logo.png" alt="Xena & Narko">
+            <h3>👑 Avis Xena &amp; Narko</h3>
+            <p>Notre note officielle</p>
+            <div id="note-officielle" class="note-globale">
+                — / 10
+            </div>
+        </div>
+
+        <div class="avis-card avis-communaute">
+            <div class="avis-icone">👥</div>
+            <h3>Avis de la communauté</h3>
+            <p>Moyenne des joueurs</p>
+            <div id="note-communaute" class="note-globale">
+                — / 10
+            </div>
+            <p id="nombre-votes">0 évaluation</p>
+        </div>
+
+    </div>
+
+    <!-- EVALUATIONS PAR CRITERES -->
+
+    <div class="avis-details">
+
+        <h3>📊 Évaluations par critères</h3>
+
+        <table class="avis-table">
+            <thead>
+                <tr>
+                    <th>Critères</th>
+                    <th>Xena &amp; Narko</th>
+                    <th>Communauté</th>
+                </tr>
+            </thead>
+
+            <tbody id="notes-criteres">
+                <tr>
+                    <td>🎨 Graphismes</td>
+                    <td>— / 10</td>
+                    <td>— / 10</td>
+                </tr>
+                <tr>
+                    <td>🎮 Gameplay</td>
+                    <td>— / 10</td>
+                    <td>— / 10</td>
+                </tr>
+                <tr>
+                    <td>📦 Contenu</td>
+                    <td>— / 10</td>
+                    <td>— / 10</td>
+                </tr>
+                <tr>
+                    <td>⚙️ Optimisation</td>
+                    <td>— / 10</td>
+                    <td>— / 10</td>
+                </tr>
+                <tr>
+                    <td>💰 Rapport qualité/prix</td>
+                    <td>— / 10</td>
+                    <td>— / 10</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- PARTICIPATION DE LA COMMUNAUTE -->
+
+    <button id="donner-avis" class="bouton-avis"
+        aria-expanded="false" aria-controls="formulaire-avis">
+    ⭐ Donner mon avis
+</button>
+
+<div id="formulaire-avis" class="formulaire-avis" hidden>
+
+    <h3>⭐ Évalue ce jeu</h3>
+
+    <p>Attribue une note sur 10 à chaque critère.</p>
+<!-- AUTHENTIFICATION DISCORD -->
+
+<div id="auth-discord" class="auth-discord">
+
+    <p id="statut-connexion">
+        Connecte-toi avec Discord pour publier ton avis.
+    </p>
+
+    <button type="button" id="connexion-discord"
+        class="bouton-discord"
+        onclick="connexionDiscord()">
+        Se connecter avec Discord
+    </button>
+<button type="button" id="deconnexion-discord"
+    class="bouton-discord"
+    onclick="deconnexionDiscord()"
+    hidden>
+    Se déconnecter
+</button>
+</div>
+    <form id="form-notation">
+
+        <div class="critere-notation">
+            <label for="vote-graphismes">🎨 Graphismes</label>
+            <input type="range" id="vote-graphismes"
+                   min="0" max="10" step="0.5" value="5">
+            <output id="valeur-graphismes">5 / 10</output>
+        </div>
+
+        <div class="critere-notation">
+            <label for="vote-gameplay">🎮 Gameplay</label>
+            <input type="range" id="vote-gameplay"
+                   min="0" max="10" step="0.5" value="5">
+            <output id="valeur-gameplay">5 / 10</output>
+        </div>
+
+        <div class="critere-notation">
+            <label for="vote-contenu">📦 Contenu</label>
+            <input type="range" id="vote-contenu"
+                   min="0" max="10" step="0.5" value="5">
+            <output id="valeur-contenu">5 / 10</output>
+        </div>
+
+        <div class="critere-notation">
+            <label for="vote-optimisation">⚙️ Optimisation</label>
+            <input type="range" id="vote-optimisation"
+                   min="0" max="10" step="0.5" value="5">
+            <output id="valeur-optimisation">5 / 10</output>
+        </div>
+
+        <div class="critere-notation">
+            <label for="vote-qualite-prix">💰 Rapport qualité/prix</label>
+            <input type="range" id="vote-qualite-prix"
+                   min="0" max="10" step="0.5" value="5">
+            <output id="valeur-qualite-prix">5 / 10</output>
+        </div>
+
+        <div class="moyenne-visiteur">
+            <h3>Ta note globale</h3>
+            <output id="moyenne-visiteur">5 / 10</output>
+        </div>
+
+        <label for="commentaire-avis">
+            💬 Ton commentaire (facultatif)
+        </label>
+
+        <textarea id="commentaire-avis"
+                  maxlength="500"
+                  placeholder="Partage ton expérience du jeu, sans informations personnelles..."
+                  rows="5"></textarea>
+
+        <button type="submit" id="publier-evaluation" class="bouton-avis" disabled>
+            ✅ Publier mon évaluation
+        </button>
+
+    </form>
+
+</div>
+
+    <div class="avis-commentaires">
+    <h3>💬 Commentaires de la communauté</h3>
+
+    <div id="liste-commentaires">
+        <p>Aucun commentaire pour le moment.</p>
+    </div>
+</div>
+
+</div>
+
+        </section>
+
+    </div>
+
+    <div class="classeur-navigation">
+
+        <button type="button" id="page-precedente" disabled>
+            ❮ Page précédente
+        </button>
+
+        <span id="classeur-pagination">
+            Chapitre 01 / 04
+        </span>
+
+        <button type="button" id="page-suivante">
+            Page suivante ❯
+        </button>
+
+    </div>
+
+</div>
+
+    </main>
+
+    <footer>
+
+        <img src="assets/logo.png" alt="Xena & Narko">
+
+        <h2>Rejoins notre communauté</h2>
+
+        <div class="social-links">
+            <a href="index.html#reseaux">Nos réseaux sociaux</a>
+        </div>
+
+        <p>© 2026 Le Comptoir Gaming Xena & Narko</p>
+
+    </footer>
+
+</body>
+</html>
