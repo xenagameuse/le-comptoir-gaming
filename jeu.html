@@ -11,6 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="supabase.js" defer></script>
 <script src="script.js" defer></script>
+<script src="statistiques.js" defer></script>
 </head>
 
 <body>
@@ -371,5 +372,30 @@
 
     </footer>
 
+<!-- FENETRE DE LECTURE YOUTUBE -->
+
+<dialog id="fenetre-video">
+
+    <div class="fenetre-video-entete">
+
+        <h2 id="titre-fenetre-video">
+            🎬 Vidéo YouTube
+        </h2>
+
+        <button type="button" id="fermer-video"
+                aria-label="Fermer la vidéo">
+            ✕
+        </button>
+
+    </div>
+
+    <iframe
+        id="lecteur-video-popup"
+        title="Lecteur YouTube"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+</dialog>
 </body>
 </html>

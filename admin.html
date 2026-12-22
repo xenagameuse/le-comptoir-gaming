@@ -58,7 +58,130 @@
                 </button>
 
             </div>
+<nav class="admin-onglets">
+    <button type="button" class="admin-onglet actif"
+            data-panneau="statistiques">
+        📊 Statistiques
+    </button>
 
+    <button type="button" class="admin-onglet"
+            data-panneau="evaluations">
+        ⭐ Gestion des évaluations
+    </button>
+<button type="button" class="admin-onglet"
+        data-panneau="videos">
+    🎬 Gestion des vidéos YouTube
+</button>
+</nav>
+<div id="panneau-videos" hidden>
+
+    <h2>🎬 Gestion des vidéos YouTube</h2>
+
+    <div class="admin-videos-actions">
+        <button type="button" id="ajouter-video">
+            ➕ Ajouter une vidéo
+        </button>
+    </div>
+<form id="formulaire-video" hidden>
+
+    <h3>🎬 Ajouter une vidéo YouTube</h3>
+
+    <label for="video-titre">Titre de la vidéo</label>
+    <input type="text" id="video-titre"
+           placeholder="Titre de votre vidéo" required>
+
+    <label for="video-url">Lien YouTube</label>
+    <input type="url" id="video-url"
+           placeholder="https://www.youtube.com/watch?v=..."
+           required>
+
+    <label for="video-jeu">Jeu associé</label>
+    <select id="video-jeu" required>
+        <option value="">Sélectionner un jeu</option>
+        <option value="phasmophobia">Phasmophobia</option>
+        <option value="smoke-lottery">Smoke & Lottery Simulator</option>
+        <option value="auto-supply">Auto Supply Simulator</option>
+    </select>
+
+    <label for="video-categorie">Catégorie</label>
+    <select id="video-categorie" required>
+        <option value="">Sélectionner une catégorie</option>
+        <option>Découverte du jeu</option>
+        <option>Présentation</option>
+        <option>Tutoriel & astuces</option>
+        <option>Gameplay</option>
+        <option>Actualités</option>
+        <option>Autre</option>
+    </select>
+
+    <label for="video-description">
+        Description (facultative)
+    </label>
+
+    <textarea id="video-description" rows="4"
+              placeholder="Description de la vidéo..."></textarea>
+
+    <div id="apercu-miniature-video">
+        <p>Aperçu automatique de la miniature YouTube</p>
+        <img id="video-miniature" alt="Miniature YouTube" hidden>
+    </div>
+
+    <div class="formulaire-video-actions">
+        <button type="submit">
+            💾 Enregistrer la vidéo
+        </button>
+
+        <button type="button" id="annuler-video">
+            Annuler
+        </button>
+    </div>
+
+</form>
+    <div id="liste-videos-admin">
+        <p>Aucune vidéo enregistrée.</p>
+    </div>
+
+</div>
+<div id="panneau-statistiques" hidden>
+
+    <h2>📊 Statistiques de fréquentation</h2>
+
+    <div class="admin-statistiques">
+
+        <div class="admin-stat">
+            <h3>👁️ Visites totales</h3>
+            <strong id="visites-total">—</strong>
+        </div>
+
+        <div class="admin-stat">
+            <h3>📅 Aujourd'hui</h3>
+            <strong id="visites-aujourdhui">—</strong>
+        </div>
+
+        <div class="admin-stat">
+            <h3>📆 Cette semaine</h3>
+            <strong id="visites-semaine">—</strong>
+        </div>
+
+        <div class="admin-stat">
+            <h3>📈 Ce mois-ci</h3>
+            <strong id="visites-mois">—</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-graphique">
+        <h3>📈 Fréquentation des 7 derniers jours</h3>
+        <div id="graphique-visites"></div>
+    </div>
+
+    <div class="admin-pages-populaires">
+        <h3>🏆 Pages les plus consultées</h3>
+        <div id="classement-pages"></div>
+    </div>
+
+</div>
+<div id="panneau-evaluations">
             <div class="admin-statistiques">
 
                 <div class="admin-stat">
@@ -101,7 +224,7 @@
                 <div id="liste-evaluations"></div>
 
             </section>
-
+</div>
         </section>
 
     </main>

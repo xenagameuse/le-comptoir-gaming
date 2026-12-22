@@ -677,7 +677,7 @@ document.getElementById("form-notation")
    CLASSEUR GAMING - MULTIPAGES 3D
 ========================================= */
 
-(() => {
+(async () => {/* CREATION DES FEUILLES */
 
     const classeur = document.getElementById("classeur-gaming");
 
@@ -704,6 +704,102 @@ document.getElementById("form-notation")
         titreClasseur.textContent = titreJeu.textContent;
     }
 
+    /* CHARGEMENT DES VIDEOS YOUTUBE */
+
+const listeVideos = document.getElementById("liste-videos");
+const listeTutos = document.getElementById("liste-tutoriels");
+const jeuActuel = new URLSearchParams(window.location.search).get("id");
+
+function creerFeuillesVideos(videos, conteneur) {
+
+    if (!conteneur || !videos.length) return;
+
+    Array.from(conteneur.children).forEach(element => {
+        if (element.tagName === "P") element.remove();
+    });
+
+    for (let i = 0; i < videos.length; i += 4) {
+
+        const feuille = document.createElement("article");
+        feuille.className = "game-card feuille-videos";
+
+        const grille = document.createElement("div");
+        grille.className = "grille-videos-classeur";
+
+        videos.slice(i, i + 4).forEach(video => {
+
+            const carte = document.createElement("div");
+            carte.className = "video-compacte";
+
+            carte.innerHTML = `
+                <img alt="Miniature YouTube" loading="lazy">
+                <div class="video-compacte-infos">
+                    <span class="video-categorie"></span>
+                    <h3></h3>
+                    <button type="button" class="ouvrir-video">
+                        ▶ Regarder
+                    </button>
+                </div>
+            `;
+
+            carte.querySelector("img").src =
+                `https://i.ytimg.com/vi/${video.youtube_id}/hqdefault.jpg`;
+
+            carte.querySelector("h3").textContent =
+                video.titre;
+
+            carte.querySelector(".video-categorie").textContent =
+                video.categorie;
+
+            carte.querySelector(".ouvrir-video").dataset.youtube =
+                video.youtube_id;
+
+            grille.appendChild(carte);
+        });
+
+        feuille.appendChild(grille);
+        conteneur.appendChild(feuille);
+    }
+}
+
+if (listeVideos && jeuActuel) {
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("videos")
+            .select("*")
+            .eq("jeu_id", jeuActuel)
+            .order("date_creation", { ascending: false });
+
+        if (error) throw error;
+
+        const tutoriels = data.filter(video =>
+            video.categorie === "Tutoriel & astuces"
+        );
+
+        const autresVideos = data.filter(video =>
+            video.categorie !== "Tutoriel & astuces"
+        );
+
+        listeVideos.replaceChildren();
+
+        creerFeuillesVideos(tutoriels, listeTutos);
+        creerFeuillesVideos(autresVideos, listeVideos);
+
+        if (!autresVideos.length) {
+            listeVideos.textContent =
+                "Aucune vidéo disponible pour ce jeu.";
+        }
+
+    } catch (erreur) {
+
+        console.error("Erreur vidéos :", erreur);
+
+        listeVideos.textContent =
+            "Impossible de charger les vidéos.";
+    }
+}
     /* CREATION DES FEUILLES */
 
     const feuilles = [];
@@ -1707,6 +1803,48 @@ if (nombreVotes) {
         carte.append(auteur, note, texte);
         liste.appendChild(carte);
 
+    });
+
+})();
+/* OUVERTURE DES VIDEOS YOUTUBE */
+
+(() => {
+
+    const fenetre = document.getElementById("fenetre-video");
+    const lecteur = document.getElementById("lecteur-video-popup");
+    const titre = document.getElementById("titre-fenetre-video");
+    const fermer = document.getElementById("fermer-video");
+
+    if (!fenetre || !lecteur || !titre || !fermer) return;
+
+    document.addEventListener("click", (event) => {
+
+        const bouton = event.target.closest(".ouvrir-video");
+
+        if (!bouton) return;
+
+        const youtubeId = bouton.dataset.youtube;
+
+        if (!/^[A-Za-z0-9_-]{11}$/.test(youtubeId || "")) return;
+
+        const carte = bouton.closest(".video-compacte");
+
+        titre.textContent =
+            carte.querySelector("h3").textContent;
+
+        lecteur.src =
+            `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`;
+
+        fenetre.showModal();
+
+    });
+
+    fermer.addEventListener("click", () => {
+        fenetre.close();
+    });
+
+    fenetre.addEventListener("close", () => {
+        lecteur.removeAttribute("src");
     });
 
 })();

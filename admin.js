@@ -359,9 +359,503 @@
         actualiserFiltres();
 
         await Promise.all([
-            actualiserCompteurs(),
-            chargerEvaluations()
-        ]);
+    actualiserCompteurs(),
+    chargerEvaluations(),
+    chargerStatistiquesVisites()
+]);
+    }
+/* GESTION DES ONGLETS ADMINISTRATEUR */
+
+function afficherPanneau(nom) {
+
+    document.getElementById("panneau-statistiques").hidden =
+        nom !== "statistiques";
+
+    document.getElementById("panneau-evaluations").hidden =
+        nom !== "evaluations";
+document.getElementById("panneau-videos").hidden =
+    nom !== "videos";
+    if (nom === "videos") {
+    chargerVideosAdmin();
+}
+    document.querySelectorAll(".admin-onglet").forEach(bouton => {
+        bouton.classList.toggle(
+            "actif",
+            bouton.dataset.panneau === nom
+        );
+    });
+}
+
+document.querySelectorAll(".admin-onglet").forEach(bouton => {
+
+    bouton.addEventListener("click", () => {
+
+        if (!administrateur) return;
+
+        afficherPanneau(bouton.dataset.panneau);
+
+    });
+
+});
+
+afficherPanneau("statistiques");
+/* STATISTIQUES DE FREQUENTATION */
+
+async function chargerStatistiquesVisites() {
+
+    if (!administrateur) return;
+
+    const visites = [];
+    let debut = 0;
+    const taille = 1000;
+
+    while (true) {
+
+        const { data, error } = await supabaseClient
+            .from("statistiques_visites")
+            .select("page, date_visite")
+            .order("id", { ascending: true })
+            .range(debut, debut + taille - 1);
+
+        if (error) {
+            console.error("Erreur statistiques :", error.message);
+            return;
+        }
+
+        visites.push(...data);
+
+        if (data.length < taille) break;
+
+        debut += taille;
     }
 
+    const maintenant = new Date();
+
+    const aujourdHui = new Date(maintenant);
+    aujourdHui.setHours(0, 0, 0, 0);
+
+    const semaine = new Date(aujourdHui);
+    semaine.setDate(
+        semaine.getDate() - (semaine.getDay() + 6) % 7
+    );
+
+    const mois = new Date(
+        maintenant.getFullYear(),
+        maintenant.getMonth(),
+        1
+    );
+
+    document.getElementById("visites-total").textContent =
+        visites.length.toLocaleString("fr-FR");
+
+    document.getElementById("visites-aujourdhui").textContent =
+        visites.filter(v =>
+            new Date(v.date_visite) >= aujourdHui
+        ).length.toLocaleString("fr-FR");
+
+    document.getElementById("visites-semaine").textContent =
+        visites.filter(v =>
+            new Date(v.date_visite) >= semaine
+        ).length.toLocaleString("fr-FR");
+
+    document.getElementById("visites-mois").textContent =
+        visites.filter(v =>
+            new Date(v.date_visite) >= mois
+        ).length.toLocaleString("fr-FR");
+        /* GRAPHIQUE DES 7 DERNIERS JOURS */
+
+const jours = [];
+
+for (let i = 6; i >= 0; i--) {
+
+    const date = new Date(aujourdHui);
+    date.setDate(date.getDate() - i);
+
+    const lendemain = new Date(date);
+    lendemain.setDate(lendemain.getDate() + 1);
+
+    const nombre = visites.filter(v => {
+        const visite = new Date(v.date_visite);
+        return visite >= date && visite < lendemain;
+    }).length;
+
+    jours.push({
+        nom: date.toLocaleDateString("fr-FR", {
+            weekday: "short"
+        }),
+        nombre: nombre
+    });
+}
+
+const maximum = Math.max(1, ...jours.map(j => j.nombre));
+
+document.getElementById("graphique-visites").innerHTML =
+    jours.map(j => `
+        <div class="visite-colonne">
+            <strong>${j.nombre}</strong>
+
+            <div class="visite-barre"
+                 style="height: ${j.nombre / maximum * 150}px">
+            </div>
+
+            <span class="visite-jour">${j.nom}</span>
+        </div>
+    `).join("");
+    /* CLASSEMENT DES PAGES LES PLUS CONSULTEES */
+
+const pages = new Map();
+
+visites.forEach(v => {
+    const page = v.page || "Page inconnue";
+    pages.set(page, (pages.get(page) || 0) + 1);
+});
+
+const classement = [...pages.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10);
+
+const conteneur = document.getElementById("classement-pages");
+
+conteneur.replaceChildren();
+
+if (classement.length === 0) {
+
+    conteneur.textContent = "Aucune visite enregistrée.";
+
+} else {
+
+    const maxPages = classement[0][1];
+
+    classement.forEach(([page, nombre]) => {
+
+        const bloc = document.createElement("div");
+        bloc.className = "page-populaire";
+
+        bloc.innerHTML = `
+            <div class="page-populaire-info">
+                <span></span>
+                <strong>${nombre} visites</strong>
+            </div>
+
+            <div class="page-populaire-fond">
+                <div class="page-populaire-barre"
+                     style="width: ${nombre / maxPages * 100}%">
+                </div>
+            </div>
+        `;
+
+        bloc.querySelector("span").textContent = page;
+
+        conteneur.appendChild(bloc);
+    });
+}
+}
+/* ACTUALISATION AUTOMATIQUE DES VISITES */
+
+setInterval(() => {
+
+    if (
+        administrateur &&
+        !document.hidden &&
+        !document.getElementById("admin-dashboard").hidden &&
+        !document.getElementById("panneau-statistiques").hidden
+    ) {
+        chargerStatistiquesVisites();
+    }
+
+}, 60000);
+/* GESTION DES VIDEOS YOUTUBE */
+
+let videoEnModification = null;
+const formulaireVideo = document.getElementById("formulaire-video");
+const boutonAjouterVideo = document.getElementById("ajouter-video");
+const boutonAnnulerVideo = document.getElementById("annuler-video");
+const miniatureVideo = document.getElementById("video-miniature");
+
+boutonAjouterVideo.addEventListener("click", () => {
+
+    if (!administrateur) return;
+videoEnModification = null;
+
+formulaireVideo.querySelector("h3").textContent =
+    "🎬 Ajouter une vidéo YouTube";
+    formulaireVideo.reset();
+    miniatureVideo.hidden = true;
+    miniatureVideo.removeAttribute("src");
+
+    formulaireVideo.hidden = false;
+    boutonAjouterVideo.hidden = true;
+
+});
+
+boutonAnnulerVideo.addEventListener("click", () => {
+
+    videoEnModification = null;
+
+formulaireVideo.querySelector("h3").textContent =
+    "🎬 Ajouter une vidéo YouTube";
+    formulaireVideo.reset();
+    formulaireVideo.hidden = true;
+    miniatureVideo.hidden = true;
+    miniatureVideo.removeAttribute("src");
+
+    boutonAjouterVideo.hidden = false;
+
+});
+
+formulaireVideo.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!administrateur) return;
+
+    const youtubeId = recupererIdYoutube(
+        document.getElementById("video-url").value
+    );
+
+    if (!youtubeId) {
+        alert("Veuillez saisir un lien YouTube valide.");
+        return;
+    }
+
+    const video = {
+        titre: document.getElementById("video-titre").value.trim(),
+        youtube_id: youtubeId,
+        jeu_id: document.getElementById("video-jeu").value,
+        categorie: document.getElementById("video-categorie").value,
+        description: document.getElementById("video-description").value.trim()
+    };
+
+    const bouton = formulaireVideo.querySelector('button[type="submit"]');
+
+    bouton.disabled = true;
+    bouton.textContent = "Enregistrement en cours...";
+
+    try {
+        const { error } = videoEnModification
+    ? await supabaseClient
+        .from("videos")
+        .update(video)
+        .eq("id", videoEnModification)
+    : await supabaseClient
+        .from("videos")
+        .insert(video);
+
+        if (error) {
+            if (error.code === "23505") {
+                alert("Cette vidéo existe déjà pour ce jeu.");
+            } else {
+                alert("Erreur : " + error.message);
+            }
+            return;
+        }
+
+        alert("Vidéo enregistrée avec succès !");
+        await chargerVideosAdmin();
+
+        videoEnModification = null;
+
+formulaireVideo.querySelector("h3").textContent =
+    "🎬 Ajouter une vidéo YouTube";
+        formulaireVideo.reset();
+        formulaireVideo.hidden = true;
+        miniatureVideo.hidden = true;
+        miniatureVideo.removeAttribute("src");
+        boutonAjouterVideo.hidden = false;
+
+    } catch (erreur) {
+        alert("Erreur : " + erreur.message);
+
+    } finally {
+        bouton.disabled = false;
+        bouton.textContent = "💾 Enregistrer la vidéo";
+    }
+});
+/* MINIATURE AUTOMATIQUE YOUTUBE */
+
+function recupererIdYoutube(lien) {
+    try {
+        const url = new URL(lien.trim());
+        let id = null;
+
+        if (url.protocol !== "https:") return null;
+
+        if (url.hostname === "youtu.be") {
+            id = url.pathname.split("/")[1];
+        } else if (
+            ["youtube.com", "www.youtube.com", "m.youtube.com"]
+                .includes(url.hostname)
+        ) {
+            if (url.pathname === "/watch") {
+                id = url.searchParams.get("v");
+            } else if (
+                /^\/(shorts|embed|live)\//.test(url.pathname)
+            ) {
+                id = url.pathname.split("/")[2];
+            }
+        }
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(id || "")
+            ? id
+            : null;
+
+    } catch {
+        return null;
+    }
+}
+
+document.getElementById("video-url")
+    .addEventListener("input", (event) => {
+
+        const id = recupererIdYoutube(event.target.value);
+
+        miniatureVideo.hidden = true;
+
+        if (id) {
+            miniatureVideo.src =
+                `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        } else {
+            miniatureVideo.removeAttribute("src");
+        }
+    });
+
+miniatureVideo.addEventListener("load", () => {
+    miniatureVideo.hidden = false;
+});
+
+miniatureVideo.addEventListener("error", () => {
+    miniatureVideo.hidden = true;
+});
+/* AFFICHAGE DES VIDEOS ENREGISTREES */
+
+async function chargerVideosAdmin() {
+
+    if (!administrateur) return;
+
+    const liste = document.getElementById("liste-videos-admin");
+
+    const { data, error } = await supabaseClient
+        .from("videos")
+        .select("*")
+        .order("date_creation", { ascending: false });
+
+    if (error) {
+        liste.textContent = "Impossible de charger les vidéos.";
+        console.error(error);
+        return;
+    }
+
+    liste.replaceChildren();
+
+    if (data.length === 0) {
+        liste.textContent = "Aucune vidéo enregistrée.";
+        return;
+    }
+
+    const nomsJeux = {
+        "phasmophobia": "Phasmophobia",
+        "smoke-lottery": "Smoke & Lottery Simulator",
+        "auto-supply": "Auto Supply Simulator"
+    };
+
+    data.forEach(video => {
+
+        const carte = document.createElement("article");
+        carte.className = "admin-video-card";
+
+        carte.innerHTML = `
+            <img class="admin-video-miniature" alt="Miniature YouTube">
+
+            <div class="admin-video-infos">
+                <h3></h3>
+                <p class="admin-video-jeu"></p>
+                <p class="admin-video-categorie"></p>
+
+                <div class="admin-video-boutons">
+                    <button type="button" class="modifier-video">
+                        ✏️ Modifier
+                    </button>
+
+                    <button type="button" class="supprimer-video">
+                        🗑️ Supprimer
+                    </button>
+                </div>
+            </div>
+        `;
+
+        carte.dataset.id = video.id;
+
+        carte.querySelector("img").src =
+            `https://i.ytimg.com/vi/${video.youtube_id}/hqdefault.jpg`;
+
+        carte.querySelector("h3").textContent = video.titre;
+
+        carte.querySelector(".admin-video-jeu").textContent =
+            nomsJeux[video.jeu_id] || video.jeu_id;
+
+        carte.querySelector(".admin-video-categorie").textContent =
+            video.categorie;
+
+        carte.querySelector(".supprimer-video")
+    .addEventListener("click", async () => {
+
+        if (!administrateur) return;
+
+        const confirmation = confirm(
+            `Voulez-vous vraiment supprimer cette vidéo ?\n\n${video.titre}`
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabaseClient
+            .from("videos")
+            .delete()
+            .eq("id", video.id);
+
+        if (error) {
+            alert("Erreur : " + error.message);
+            return;
+        }
+
+        await chargerVideosAdmin();
+    });
+    carte.querySelector(".modifier-video")
+    .addEventListener("click", () => {
+
+        if (!administrateur) return;
+
+        videoEnModification = video.id;
+
+        document.getElementById("video-titre").value =
+            video.titre;
+
+        document.getElementById("video-url").value =
+            `https://www.youtube.com/watch?v=${video.youtube_id}`;
+
+        document.getElementById("video-jeu").value =
+            video.jeu_id;
+
+        document.getElementById("video-categorie").value =
+            video.categorie;
+
+        document.getElementById("video-description").value =
+            video.description || "";
+
+        miniatureVideo.src =
+            `https://i.ytimg.com/vi/${video.youtube_id}/hqdefault.jpg`;
+
+        formulaireVideo.querySelector("h3").textContent =
+            "✏️ Modifier la vidéo YouTube";
+
+        formulaireVideo.hidden = false;
+        boutonAjouterVideo.hidden = true;
+
+        formulaireVideo.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });        
+    liste.appendChild(carte);
+    });
+}
 })();

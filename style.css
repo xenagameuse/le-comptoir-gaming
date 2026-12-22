@@ -1924,3 +1924,271 @@ footer p {
         font-size: 10px;
     }
 }
+/* VIDEOS YOUTUBE - CLASSEUR GAMING */
+
+#liste-videos .video-classeur {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lecteur-youtube {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+    background: #000000;
+}
+
+.video-classeur .game-card-content {
+    padding: 18px;
+}
+
+.video-categorie {
+    display: inline-block;
+    background: #352044;
+    color: #c084fc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.video-classeur h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.video-description {
+    max-height: 150px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #9146ff #1c1329;
+}
+
+@media (max-width: 600px) {
+    .video-classeur .game-card-content {
+        padding: 12px;
+    }
+
+    .video-classeur h3 {
+        font-size: 16px;
+    }
+
+    .video-description {
+        max-height: 120px;
+    }
+}
+/* VIDEOS COMPACTES DANS LE CLASSEUR */
+
+#classeur-gaming .feuille-videos {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.grille-videos-classeur {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.video-compacte {
+    min-width: 0;
+    background: #1c1329;
+    border: 1px solid #9146ff60;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#classeur-gaming .video-compacte img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.video-compacte-infos {
+    padding: 10px;
+}
+
+.video-compacte .video-categorie {
+    font-size: 11px;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+}
+
+#classeur-gaming .video-compacte h3 {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ouvrir-video {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #9146ff, #ff269b);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .grille-videos-classeur {
+        grid-template-columns: 1fr;
+    }
+}
+/* FENETRE DE LECTURE YOUTUBE */
+
+#fenetre-video {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #1c1329;
+    color: #ffffff;
+    border: 1px solid #9146ff;
+    border-radius: 18px;
+    box-shadow: 0 0 40px #9146ff40;
+    overflow-y: auto;
+}
+
+#fenetre-video::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.fenetre-video-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#titre-fenetre-video {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+#fermer-video {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #352044;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#fermer-video:hover {
+    background: #ff269b;
+}
+
+#lecteur-video-popup {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+    background: #000000;
+}
+
+@media (max-width: 600px) {
+    #fenetre-video {
+        width: 95%;
+        padding: 12px;
+    }
+
+    #titre-fenetre-video {
+        font-size: 15px;
+    }
+}
+/* AJUSTEMENT DES 4 VIDEOS PAR FEUILLE */
+
+#classeur-gaming .grille-videos-classeur {
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 12px;
+}
+
+#classeur-gaming .video-compacte img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.video-compacte-infos {
+    padding: 8px;
+}
+
+#classeur-gaming .video-compacte h3 {
+    font-size: 12px;
+    line-height: 1.3;
+    min-height: 32px;
+    margin-bottom: 6px;
+}
+
+.video-compacte .ouvrir-video {
+    padding: 7px;
+    font-size: 12px;
+}
+/* OPTIMISATION DE LA HAUTEUR DES VIDEOS */
+
+#classeur-gaming .grille-videos-classeur {
+    max-width: 520px;
+    gap: 10px;
+}
+
+#classeur-gaming .video-compacte img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    background: #100b19;
+}
+
+
+#classeur-gaming .video-compacte-infos {
+    padding: 6px;
+}
+
+#classeur-gaming .video-compacte .video-categorie {
+    display: none;
+}
+
+#classeur-gaming .video-compacte h3 {
+    min-height: 32px;
+    margin-bottom: 5px;
+}
+
+#classeur-gaming .ouvrir-video {
+    padding: 6px;
+}
