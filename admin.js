@@ -375,8 +375,15 @@ function afficherPanneau(nom) {
         nom !== "evaluations";
 document.getElementById("panneau-videos").hidden =
     nom !== "videos";
+
+document.getElementById("panneau-jeux").hidden =
+    nom !== "jeux";
+
     if (nom === "videos") {
     chargerVideosAdmin();
+}
+if (nom === "jeux") {
+    chargerJeuxAdmin();
 }
     document.querySelectorAll(".admin-onglet").forEach(bouton => {
         bouton.classList.toggle(
@@ -856,6 +863,269 @@ async function chargerVideosAdmin() {
         });
     });        
     liste.appendChild(carte);
+    });
+}
+/* GESTION DU FORMULAIRE DES JEUX */
+
+const formulaireJeu = document.getElementById("formulaire-jeu");
+const boutonAjouterJeu = document.getElementById("ajouter-jeu");
+const boutonAnnulerJeu = document.getElementById("annuler-jeu");
+const champNomJeu = document.getElementById("jeu-nom");
+const champIdentifiantJeu = document.getElementById("jeu-identifiant");
+const champImageJeu = document.getElementById("jeu-image");
+const apercuImageJeu = document.getElementById("jeu-apercu-image");
+let jeuEnModification = null;
+
+// Ouvrir le formulaire
+boutonAjouterJeu.addEventListener("click", () => {
+    jeuEnModification = null;
+    formulaireJeu.reset();
+    apercuImageJeu.hidden = true;
+    apercuImageJeu.removeAttribute("src");
+
+    formulaireJeu.hidden = false;
+    boutonAjouterJeu.hidden = true;
+});
+
+// Générer automatiquement l'identifiant
+champNomJeu.addEventListener("input", () => {
+    champIdentifiantJeu.value = champNomJeu.value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+});
+
+// Aperçu de l'image sélectionnée
+champImageJeu.addEventListener("change", () => {
+    const fichier = champImageJeu.files[0];
+
+    apercuImageJeu.hidden = true;
+    apercuImageJeu.removeAttribute("src");
+
+    if (!fichier) return;
+
+    const lecteur = new FileReader();
+
+    lecteur.onload = () => {
+        apercuImageJeu.src = lecteur.result;
+        apercuImageJeu.hidden = false;
+    };
+
+    lecteur.readAsDataURL(fichier);
+});
+
+// Annuler l'ajout
+boutonAnnulerJeu.addEventListener("click", () => {
+    jeuEnModification = null;
+    formulaireJeu.reset();
+    formulaireJeu.hidden = true;
+    apercuImageJeu.hidden = true;
+    apercuImageJeu.removeAttribute("src");
+    boutonAjouterJeu.hidden = false;
+});
+
+/* ENREGISTREMENT DES JEUX */
+
+formulaireJeu.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!administrateur) return;
+
+    const id = jeuEnModification
+    ? jeuEnModification.id
+    : champIdentifiantJeu.value.trim();
+    const nom = champNomJeu.value.trim();
+    const description = document.getElementById("jeu-description").value.trim();
+    const studio = document.getElementById("jeu-studio").value || null;
+    const fichier = champImageJeu.files[0];
+
+if (!id || !nom || !description || (!fichier && !jeuEnModification)) {
+    alert("Veuillez remplir tous les champs obligatoires.");
+    return;
+}
+
+    const formats = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
+
+    if (fichier && (!formats[fichier.type] || fichier.size > 5 * 1024 * 1024)) {
+    alert("Image invalide : JPEG, PNG ou WEBP, 5 Mo maximum.");
+    return;
+}
+
+const bouton = formulaireJeu.querySelector('button[type="submit"]');
+bouton.disabled = true;
+boutonAnnulerJeu.disabled = true;
+
+const stockage = supabaseClient.storage.from("jeux-images");
+
+let chemin = null;
+let image = jeuEnModification ? jeuEnModification.image : null;
+
+try {
+
+    if (fichier) {
+
+        chemin = `${id}-${crypto.randomUUID()}.${formats[fichier.type]}`;
+
+        const { error: erreurImage } = await stockage.upload(
+            chemin,
+            fichier
+        );
+
+        if (erreurImage) throw erreurImage;
+
+        const { data: imagePublique } = stockage.getPublicUrl(chemin);
+
+        image = imagePublique.publicUrl;
+    }
+
+    const donnees = {
+        nom: nom,
+        description: description,
+        image: image,
+        studio: studio
+    };
+
+    const requete = jeuEnModification
+        ? supabaseClient.from("jeux").update(donnees).eq("id", id)
+        : supabaseClient.from("jeux").insert({ id, ...donnees });
+
+    const { error: erreurJeu } = await requete.select("id").single();
+
+    if (erreurJeu) {
+        if (chemin) await stockage.remove([chemin]);
+        throw erreurJeu;
+    }
+
+    alert(jeuEnModification
+        ? "Le jeu a bien été modifié !"
+        : "Le jeu a bien été enregistré !"
+    );
+
+    jeuEnModification = null;
+
+        formulaireJeu.reset();
+        formulaireJeu.hidden = true;
+        apercuImageJeu.hidden = true;
+        apercuImageJeu.removeAttribute("src");
+        boutonAjouterJeu.hidden = false;
+
+    } catch (erreur) {
+        console.error("Erreur enregistrement du jeu :", erreur);
+        alert("Erreur : " + erreur.message);
+    } finally {
+        bouton.disabled = false;
+        boutonAnnulerJeu.disabled = false;
+    }
+});
+/* LISTE DES JEUX ADMIN */
+
+async function chargerJeuxAdmin() {
+    if (!administrateur) return;
+
+    const liste = document.getElementById("liste-jeux-admin");
+
+    const { data, error } = await supabaseClient
+        .from("jeux")
+        .select("*")
+        .order("nom", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        liste.textContent = "Impossible de charger les jeux.";
+        return;
+    }
+
+    liste.replaceChildren();
+
+    data.forEach(jeu => {
+        const carte = document.createElement("div");
+        carte.className = "admin-jeu-carte";
+
+        carte.innerHTML = `
+            <img alt="">
+            <div class="admin-jeu-infos">
+                <h3></h3>
+                <p></p>
+                <span></span>
+            </div>
+            <div class="admin-jeu-actions">
+                <button type="button" class="modifier-jeu">
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="supprimer-jeu">
+                    🗑️ Supprimer
+                </button>
+            </div>
+        `;
+
+        carte.querySelector("img").src = jeu.image;
+        carte.querySelector("img").alt = jeu.nom;
+        carte.querySelector("h3").textContent = jeu.nom;
+        carte.querySelector("p").textContent = jeu.description;
+        carte.querySelector("span").textContent =
+            jeu.studio === "eden"
+                ? "Eden Studio"
+                : "Aucun studio associé";
+
+        carte.dataset.id = jeu.id;
+carte.querySelector(".modifier-jeu").addEventListener("click", () => {
+
+    jeuEnModification = jeu;
+
+    formulaireJeu.reset();
+
+    champNomJeu.value = jeu.nom;
+    champIdentifiantJeu.value = jeu.id;
+
+    document.getElementById("jeu-description").value =
+        jeu.description;
+
+    document.getElementById("jeu-studio").value =
+        jeu.studio || "";
+
+    apercuImageJeu.src = jeu.image;
+    apercuImageJeu.hidden = false;
+
+    formulaireJeu.hidden = false;
+    boutonAjouterJeu.hidden = true;
+
+    formulaireJeu.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+carte.querySelector(".supprimer-jeu").addEventListener("click", async () => {
+
+    if (!administrateur) return;
+
+    if (!confirm(`Voulez-vous vraiment supprimer ${jeu.nom} ?`)) {
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("jeux")
+        .delete()
+        .eq("id", jeu.id)
+        .select("id")
+        .single();
+
+    if (error) {
+        alert("Impossible de supprimer le jeu : " + error.message);
+        return;
+    }
+
+    alert("Le jeu a bien été supprimé !");
+    await chargerJeuxAdmin();
+
+});       
+liste.appendChild(carte);
     });
 }
 })();

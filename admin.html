@@ -72,7 +72,64 @@
         data-panneau="videos">
     🎬 Gestion des vidéos YouTube
 </button>
+
+<button type="button" class="admin-onglet"
+        data-panneau="jeux">
+    🎮 Gestion des jeux
+</button>
+
 </nav>
+
+<div id="panneau-jeux" hidden>
+
+    <h2>🎮 Gestion des jeux</h2>
+
+    <div class="admin-videos-actions">
+        <button type="button" id="ajouter-jeu">
+            ➕ Ajouter un jeu
+        </button>
+    </div>
+
+    <div id="liste-jeux-admin"></div>
+
+<form id="formulaire-jeu" hidden>
+
+    <label for="jeu-nom">Nom du jeu *</label>
+    <input type="text" id="jeu-nom" required>
+
+    <label for="jeu-identifiant">Identifiant du jeu</label>
+    <input type="text" id="jeu-identifiant" readonly>
+
+    <label for="jeu-description">Description du jeu *</label>
+    <textarea id="jeu-description" rows="4" required></textarea>
+
+    <label for="jeu-studio">Studio associé</label>
+    <select id="jeu-studio">
+        <option value="">Aucun studio associé</option>
+        <option value="eden">Eden Studio</option>
+    </select>
+
+    <label for="jeu-image">Image de présentation *</label>
+    <input type="file" id="jeu-image"
+           accept="image/jpeg,image/png,image/webp">
+
+    <img id="jeu-apercu-image" alt="Aperçu du jeu" hidden>
+
+    <div class="admin-videos-actions">
+        <button type="submit">
+            💾 Enregistrer le jeu
+        </button>
+
+        <button type="button" id="annuler-jeu">
+            Annuler
+        </button>
+    </div>
+
+</form>
+
+
+</div>
+
 <div id="panneau-videos" hidden>
 
     <h2>🎬 Gestion des vidéos YouTube</h2>

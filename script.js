@@ -1,25 +1,16 @@
-/* CATALOGUE DES JEUX */
+/* CATALOGUE DES JEUX DEPUIS SUPABASE */
 
-const jeux = [
-    {
-        id: "phasmophobia",
-        nom: "Phasmophobia",
-        image: "assets/jeux/phasmophobia.jpg",
-        description: "Tutoriels, astuces et informations sur le jeu."
-    },
-    {
-        id: "smoke-lottery",
-        nom: "Smoke & Lottery Simulator",
-        image: "assets/jeux/smoke-lottery.jpg",
-        description: "Vidéos, informations et présentation du jeu."
-    },
-    {
-        id: "auto-supply",
-        nom: "Auto Supply Simulator",
-        image: "assets/jeux/auto-supply.jpg",
-        description: "Tutoriels, astuces et découverte du jeu."
+(async function initialiserSite() {
+
+    const { data: jeux, error } = await supabaseClient
+        .from("jeux")
+        .select("*")
+        .order("date_creation", { ascending: true });
+
+    if (error) {
+        console.error("Erreur catalogue :", error.message);
+        return;
     }
-];
 
 /* AFFICHAGE DES JEUX SUR L'ACCUEIL */
 
@@ -28,7 +19,7 @@ const listeJeux = document.getElementById("liste-jeux");
 if (listeJeux) {
 
     const universAccueil = [
-    jeux.find(jeu => jeu.id === "phasmophobia"),
+    ...jeux.filter(jeu => !jeu.studio),
     {
         id: "eden-studio",
         nom: "Eden Studio",
@@ -39,29 +30,40 @@ if (listeJeux) {
 
 universAccueil.forEach(jeu => {
 
-        const carte = document.createElement("a");
+    const carte = document.createElement("a");
+    carte.className = "game-card";
 
-        carte.className = "game-card";
-        carte.href = jeu.id === "eden-studio"
-    ? "studio.html?id=eden-studio"
-    : `jeu.html?id=${jeu.id}`;
+    carte.href = jeu.id === "eden-studio"
+        ? "studio.html?id=eden-studio"
+        : `jeu.html?id=${encodeURIComponent(jeu.id)}`;
 
-        carte.innerHTML = `
-            <img src="${jeu.image}" alt="${jeu.nom}">
+    carte.innerHTML = `
+        <img alt="">
+        <div class="game-card-content">
+            <h3></h3>
+            <p></p>
+            <p style="color: #ff269b; margin-top: 20px; font-weight: bold;"></p>
+        </div>
+    `;
 
-            <div class="game-card-content">
-                <h3>${jeu.nom}</h3>
-                <p>${jeu.description}</p>
+    const image = carte.querySelector("img");
+    image.src = jeu.image;
+    image.alt = jeu.nom;
 
-                <p style="color: #ff269b; margin-top: 20px; font-weight: bold;">
-                   ${jeu.id === "eden-studio" ? "Découvrir le studio" : "Découvrir le jeu"} →
-                </p>
-            </div>
-        `;
+    carte.querySelector("h3").textContent = jeu.nom;
 
-        listeJeux.appendChild(carte);
+    const paragraphes = carte.querySelectorAll("p");
 
-    });
+    paragraphes[0].textContent = jeu.description;
+
+    paragraphes[1].textContent =
+        jeu.id === "eden-studio"
+            ? "Découvrir le studio →"
+            : "Découvrir le jeu →";
+
+    listeJeux.appendChild(carte);
+
+});
 
 }
 
@@ -364,32 +366,36 @@ if (studioHero) {
         document.getElementById("liste-jeux-studio");
 
     const jeuxStudio = jeux.filter(jeu =>
-        ["smoke-lottery", "auto-supply"].includes(jeu.id)
-    );
+    jeu.studio === "eden"
+);
 
     jeuxStudio.forEach(jeu => {
 
-        const carte = document.createElement("a");
+    const carte = document.createElement("a");
+    carte.className = "game-card";
+    carte.href = `jeu.html?id=${encodeURIComponent(jeu.id)}`;
 
-        carte.className = "game-card";
-        carte.href = `jeu.html?id=${jeu.id}`;
+    carte.innerHTML = `
+        <img alt="">
+        <div class="game-card-content">
+            <h3></h3>
+            <p></p>
+            <p style="color: #ff269b; margin-top: 20px; font-weight: bold;">
+                Découvrir le jeu →
+            </p>
+        </div>
+    `;
 
-        carte.innerHTML = `
-            <img src="${jeu.image}" alt="${jeu.nom}">
+    const image = carte.querySelector("img");
+    image.src = jeu.image;
+    image.alt = jeu.nom;
 
-            <div class="game-card-content">
-                <h3>${jeu.nom}</h3>
-                <p>${jeu.description}</p>
+    carte.querySelector("h3").textContent = jeu.nom;
+    carte.querySelector("p").textContent = jeu.description;
 
-                <p style="color: #ff269b; margin-top: 20px; font-weight: bold;">
-                    Découvrir le jeu →
-                </p>
-            </div>
-        `;
+    listeJeuxStudio.appendChild(carte);
 
-        listeJeuxStudio.appendChild(carte);
-
-    });
+});
 
 }
 /* NAVIGATION DES JEUX EDEN STUDIO */
@@ -1847,4 +1853,5 @@ if (nombreVotes) {
         lecteur.removeAttribute("src");
     });
 
+})();
 })();
