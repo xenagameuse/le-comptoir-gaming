@@ -28,6 +28,33 @@
     }
 
     try {
+
+// Ne pas comptabiliser les visites des administrateurs
+const { data: { session }, error: erreurSession } =
+    await supabaseClient.auth.getSession();
+
+if (erreurSession) {
+    console.error("Erreur session :", erreurSession.message);
+    return;
+}
+
+if (session) {
+    const { data: admin, error: erreurAdmin } = await supabaseClient
+        .from("administrateurs")
+        .select("utilisateur_id")
+        .eq("utilisateur_id", session.user.id)
+        .maybeSingle();
+
+    if (erreurAdmin) {
+        console.error("Erreur administrateur :", erreurAdmin.message);
+        return;
+    }
+
+    if (admin) {
+        return;
+    }
+}
+
         const { error } = await supabaseClient
             .from("statistiques_visites")
             .insert({ page: page });
