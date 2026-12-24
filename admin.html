@@ -83,7 +83,70 @@
     🗂️ Gestion des catégories
 </button>
 
+<button type="button" class="admin-onglet"
+        data-panneau="entites">
+    👻 Gestion des entités
+</button>
+
 </nav>
+
+
+<div id="panneau-entites" hidden>
+
+    <h2>👻 Gestion des entités de Phasmophobia</h2>
+
+    
+<p>Consultez, ajoutez, modifiez et supprimez les fiches des entités de Phasmophobia.</p>
+
+
+   
+<div class="admin-videos-actions">
+    <button type="button" id="ajouter-entite">
+        ➕ Ajouter une entité
+    </button>
+</div>
+
+
+    <div id="liste-entites-admin"></div>
+
+    <form id="formulaire-entite" hidden>
+
+        <label for="entite-nom">Nom de l'entité</label>
+        
+<input type="text" id="entite-nom" required>
+
+
+        <label for="entite-preuves">🔎 Preuves</label>
+        <textarea id="entite-preuves" rows="3"></textarea>
+
+        <label for="entite-preuves-obligatoires">📌 Preuves obligatoires</label>
+        <textarea id="entite-preuves-obligatoires" rows="3"></textarea>
+
+        <label for="entite-forces">💪 Forces</label>
+        <textarea id="entite-forces" rows="4"></textarea>
+
+        <label for="entite-faiblesses">🛡️ Faiblesses</label>
+        <textarea id="entite-faiblesses" rows="4"></textarea>
+
+        <label for="entite-vitesse">⚡ Vitesse de déplacement</label>
+        <textarea id="entite-vitesse" rows="3"></textarea>
+
+        <label for="entite-seuil">🧠 Seuil de chasse</label>
+        <textarea id="entite-seuil" rows="3"></textarea>
+
+        <label for="entite-astuces">💡 Astuces d'identification</label>
+        <textarea id="entite-astuces" rows="5"></textarea>
+
+        <div class="admin-videos-actions">
+            <button type="submit">💾 Enregistrer</button>
+            <button type="button" id="annuler-entite">
+                Annuler
+            </button>
+        </div>
+
+    </form>
+
+</div>
 
 
 <div id="panneau-categories" hidden>

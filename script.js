@@ -1236,7 +1236,7 @@ const guideIntegre = document.getElementById("guide-entites-integre");
 const sommaireIntegre = document.getElementById("sommaire-entites-integre");
 
 if (!guideIntegre || !sommaireIntegre) return;
-    const entites = [
+    let entites = [
         "Aswang",
         "Banshee",
         "Dayan",
@@ -1268,7 +1268,7 @@ if (!guideIntegre || !sommaireIntegre) return;
         "Yokai",
         "Yurei"
     ];
-    const informationsEntites = {
+    let informationsEntites = {
     "Aswang": {
     preuves: "Températures glaciales • Écriture fantomatique • D.O.T.S.",
 
@@ -1536,6 +1536,11 @@ let guideOuvert = false;
 
     let pageActuelle = 0;
 
+    
+function construireSommaireEntites() {
+
+    sommaire.replaceChildren();
+
     entites.forEach((nom, index) => {
 
         const bouton = document.createElement("button");
@@ -1550,6 +1555,51 @@ let guideOuvert = false;
         sommaire.appendChild(bouton);
 
     });
+}
+
+construireSommaireEntites();
+
+async function chargerEntitesPubliques() {
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("entites_phasmophobia")
+            .select("*")
+            .order("ordre", { ascending: true });
+
+        if (error) throw error;
+
+        const nomActuel = entites[pageActuelle];
+
+        entites = data.map(entite => entite.nom);
+
+        informationsEntites = Object.fromEntries(
+            data.map(entite => [entite.nom, entite])
+        );
+
+        construireSommaireEntites();
+
+        const indexActuel = entites.indexOf(nomActuel);
+
+        pageActuelle = indexActuel >= 0 ? indexActuel : 0;
+
+        if (guideOuvert) {
+            if (entites.length > 0) {
+                afficherEntite(pageActuelle);
+            } else {
+                fiche.textContent = "Aucune entité disponible.";
+                pagination.textContent = "0 / 0";
+                precedent.disabled = true;
+                suivant.disabled = true;
+            }
+        }
+
+    } catch (error) {
+        console.error("Erreur chargement des entités :", error);
+    }
+}
+
+
 
     function afficherEntite(index) {
 
@@ -1559,27 +1609,34 @@ let guideOuvert = false;
 
         const infos = informationsEntites[entites[index]] || {};
 
-fiche.innerHTML = `
-    <h2>👻 ${entites[index]}</h2>
 
-    <h3>🔎 Preuves</h3>
-    <p>${infos.preuves || "À compléter"}</p>
+fiche.replaceChildren();
 
-    <h3>💪 Forces</h3>
-    <p>${infos.forces || "À compléter"}</p>
+const titre = document.createElement("h2");
+titre.textContent = "👻 " + entites[index];
+fiche.appendChild(titre);
 
-    <h3>🛡️ Faiblesses</h3>
-    <p>${infos.faiblesses || "À compléter"}</p>
+const rubriques = [
+    ["🔎 Preuves", infos.preuves],
+    ["📌 Preuves obligatoires", infos.preuves_obligatoires],
+    ["💪 Forces", infos.forces],
+    ["🛡️ Faiblesses", infos.faiblesses],
+    ["⚡ Vitesse de déplacement", infos.vitesse],
+    ["🧠 Seuil de chasse (santé mentale moyenne)", infos.seuil],
+    ["💡 Astuces d'identification", infos.astuces]
+];
 
-    <h3>⚡ Vitesse de déplacement</h3>
-    <p>${infos.vitesse || "À compléter"}</p>
+rubriques.forEach(([nom, contenu]) => {
+    const sousTitre = document.createElement("h3");
+    sousTitre.textContent = nom;
 
-    <h3>🧠 Seuil de chasse (santé mentale moyenne)</h3>
-    <p>${infos.seuil || "À compléter"}</p>
+    const paragraphe = document.createElement("p");
+    paragraphe.textContent = contenu || "À compléter";
 
-    <h3>💡 Astuces d'identification</h3>
-    <p>${infos.astuces || "À compléter"}</p>
-`;
+    fiche.appendChild(sousTitre);
+    fiche.appendChild(paragraphe);
+});
+
 if (entites[index] === "Deogen") {
     fiche.insertAdjacentHTML("beforeend", `
         <div class="banshee-audio">
@@ -1675,6 +1732,8 @@ function ouvrirGuideEntites() {
     guideIntegre.hidden = false;
 
     afficherEntite(0);
+chargerEntitesPubliques();
+
 }
 
 function fermerGuideEntites() {

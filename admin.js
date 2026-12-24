@@ -382,6 +382,9 @@ document.getElementById("panneau-jeux").hidden =
 document.getElementById("panneau-categories").hidden =
     nom !== "categories";
 
+document.getElementById("panneau-entites").hidden =
+    nom !== "entites";
+
     if (nom === "videos") {
     chargerVideosAdmin();
 }
@@ -394,6 +397,11 @@ if (nom === "jeux") {
 if (nom === "categories") {
     chargerCategoriesAdmin();
 }
+
+if (nom === "entites") {
+    chargerEntitesAdmin();
+}
+
     document.querySelectorAll(".admin-onglet").forEach(bouton => {
         bouton.classList.toggle(
             "actif",
@@ -1252,6 +1260,281 @@ async function supprimerImageCategorie(image) {
         console.error("Erreur suppression illustration :", error);
     }
 }
+
+
+/* GESTION DES ENTITES PHASMOPHOBIA */
+
+async function chargerEntitesAdmin() {
+
+    if (!administrateur) return;
+
+    const liste = document.getElementById("liste-entites-admin");
+
+    liste.textContent = "Chargement des entités...";
+
+    const { data, error } = await supabaseClient
+        .from("entites_phasmophobia")
+        .select("*")
+        .order("ordre", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        liste.textContent = "Impossible de charger les entités.";
+        return;
+    }
+
+    liste.replaceChildren();
+
+    if (data.length === 0) {
+        liste.textContent = "Aucune entité enregistrée.";
+        return;
+    }
+
+    data.forEach(entite => {
+
+        const carte = document.createElement("div");
+        carte.className = "admin-jeu-carte";
+
+        carte.innerHTML = `
+            <div class="admin-jeu-infos">
+                <h3></h3>
+                <p></p>
+            </div>
+
+            <div class="admin-jeu-actions">
+                <button type="button" class="modifier-entite">
+                    ✏️ Modifier
+                </button>
+
+<button type="button" class="supprimer-entite">
+    🗑️ Supprimer
+</button>
+
+            </div>
+        `;
+
+        carte.querySelector("h3").textContent =
+            "👻 " + entite.nom;
+
+        carte.querySelector("p").textContent =
+            entite.preuves || "À compléter";
+
+carte.querySelector(".modifier-entite")
+    .addEventListener("click", () => {
+
+        const formulaire = document.getElementById("formulaire-entite");
+
+        formulaire.dataset.entiteId = entite.id;
+
+document.getElementById("entite-nom").readOnly = true;
+
+
+        document.getElementById("entite-nom").value =
+            entite.nom;
+
+        document.getElementById("entite-preuves").value =
+            entite.preuves || "";
+
+        document.getElementById("entite-preuves-obligatoires").value =
+            entite.preuves_obligatoires || "";
+
+        document.getElementById("entite-forces").value =
+            entite.forces || "";
+
+        document.getElementById("entite-faiblesses").value =
+            entite.faiblesses || "";
+
+        document.getElementById("entite-vitesse").value =
+            entite.vitesse || "";
+
+        document.getElementById("entite-seuil").value =
+            entite.seuil || "";
+
+        document.getElementById("entite-astuces").value =
+            entite.astuces || "";
+
+        liste.hidden = true;
+        formulaire.hidden = false;
+
+        formulaire.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+
+carte.querySelector(".supprimer-entite")
+    .addEventListener("click", async () => {
+
+        if (!administrateur) return;
+
+        const confirmation = confirm(
+            "Voulez-vous vraiment supprimer l'entité " + entite.nom + " ? Cette action est irréversible."
+        );
+
+        if (!confirmation) return;
+
+        try {
+            const { error } = await supabaseClient
+                .from("entites_phasmophobia")
+                .delete()
+                .eq("id", entite.id)
+                .select("id")
+                .single();
+
+            if (error) throw error;
+
+            alert("Entité supprimée avec succès !");
+
+            await chargerEntitesAdmin();
+
+        } catch (error) {
+            console.error(error);
+            alert("Impossible de supprimer cette entité.");
+        }
+    });
+
+
+        liste.appendChild(carte);
+
+    });
+}
+
+
+
+/* AJOUT D'UNE NOUVELLE ENTITE */
+
+document.getElementById("ajouter-entite")
+    .addEventListener("click", () => {
+
+        if (!administrateur) return;
+
+        const formulaire = document.getElementById("formulaire-entite");
+
+        formulaire.reset();
+
+        delete formulaire.dataset.entiteId;
+
+        document.getElementById("entite-nom").readOnly = false;
+
+        document.getElementById("liste-entites-admin").hidden = true;
+
+        formulaire.hidden = false;
+
+        formulaire.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        document.getElementById("entite-nom").focus();
+    });
+
+
+/* ENREGISTREMENT DES ENTITES */
+
+document.getElementById("formulaire-entite")
+    .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (!administrateur) return;
+
+        const formulaire = event.currentTarget;
+        
+const id = formulaire.dataset.entiteId;
+const nom = document.getElementById("entite-nom").value.trim();
+
+if (!nom) {
+    alert("Veuillez saisir le nom de l'entité.");
+    return;
+}
+
+
+        const modifications = {
+            preuves: document.getElementById("entite-preuves").value.trim(),
+            preuves_obligatoires: document.getElementById("entite-preuves-obligatoires").value.trim(),
+            forces: document.getElementById("entite-forces").value.trim(),
+            faiblesses: document.getElementById("entite-faiblesses").value.trim(),
+            vitesse: document.getElementById("entite-vitesse").value.trim(),
+            seuil: document.getElementById("entite-seuil").value.trim(),
+            astuces: document.getElementById("entite-astuces").value.trim(),
+            date_modification: new Date().toISOString()
+        };
+
+        const bouton = formulaire.querySelector('button[type="submit"]');
+        bouton.disabled = true;
+
+        try {
+            
+if (id) {
+    const { error } = await supabaseClient
+        .from("entites_phasmophobia")
+        .update(modifications)
+        .eq("id", id)
+        .select("id")
+        .single();
+
+    if (error) throw error;
+
+    alert("Entité modifiée avec succès !");
+
+} else {
+    const { data, error: erreurOrdre } = await supabaseClient
+        .from("entites_phasmophobia")
+        .select("ordre")
+        .order("ordre", { ascending: false })
+        .limit(1);
+
+    if (erreurOrdre) throw erreurOrdre;
+
+    const ordre = (data[0]?.ordre ?? 0) + 1;
+
+    const { error } = await supabaseClient
+        .from("entites_phasmophobia")
+        .insert({
+            ...modifications,
+            nom: nom,
+            ordre: ordre
+        });
+
+    if (error) throw error;
+
+    alert("Nouvelle entité ajoutée avec succès !");
+}
+
+
+            formulaire.hidden = true;
+            formulaire.reset();
+            delete formulaire.dataset.entiteId;
+
+            document.getElementById("liste-entites-admin").hidden = false;
+
+            await chargerEntitesAdmin();
+
+        } catch (error) {
+            console.error(error);
+            alert("Impossible d'enregistrer les modifications.");
+        } finally {
+            bouton.disabled = false;
+        }
+    });
+
+
+/* ANNULATION DE LA MODIFICATION */
+
+document.getElementById("annuler-entite")
+    .addEventListener("click", () => {
+
+        const formulaire = document.getElementById("formulaire-entite");
+
+        formulaire.reset();
+        formulaire.hidden = true;
+
+        delete formulaire.dataset.entiteId;
+
+        document.getElementById("liste-entites-admin").hidden = false;
+    });
+
 
 async function chargerCategoriesAdmin() {
     if (!administrateur) return;

@@ -849,3 +849,85 @@ body {
 #liste-categories-admin .admin-jeu-infos {
     flex: 1;
 }
+
+/* GESTION DES ENTITES PHASMOPHOBIA */
+
+#liste-entites-admin {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#liste-entites-admin[hidden],
+#formulaire-entite[hidden] {
+    display: none;
+}
+
+#liste-entites-admin .admin-jeu-carte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#liste-entites-admin .admin-jeu-infos {
+    flex: 1;
+    min-width: 0;
+}
+
+#formulaire-entite {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 25px;
+    background: #1c1329;
+    border: 1px solid #49345f;
+    border-radius: 15px;
+}
+
+#formulaire-entite label {
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#formulaire-entite input,
+#formulaire-entite textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #100b19;
+    color: #ffffff;
+    border: 1px solid #49345f;
+    border-radius: 8px;
+    font: inherit;
+    line-height: 1.6;
+}
+
+#formulaire-entite textarea {
+    resize: vertical;
+}
+
+#formulaire-entite input:focus,
+#formulaire-entite textarea:focus {
+    outline: 2px solid #9146ff;
+}
+
+#formulaire-entite .admin-videos-actions {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    #liste-entites-admin .admin-jeu-carte {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formulaire-entite {
+        padding: 15px;
+    }
+}
