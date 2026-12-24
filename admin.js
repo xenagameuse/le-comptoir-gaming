@@ -379,11 +379,20 @@ document.getElementById("panneau-videos").hidden =
 document.getElementById("panneau-jeux").hidden =
     nom !== "jeux";
 
+document.getElementById("panneau-categories").hidden =
+    nom !== "categories";
+
     if (nom === "videos") {
     chargerVideosAdmin();
 }
+
 if (nom === "jeux") {
+    chargerCategoriesJeux();
     chargerJeuxAdmin();
+}
+
+if (nom === "categories") {
+    chargerCategoriesAdmin();
 }
     document.querySelectorAll(".admin-onglet").forEach(bouton => {
         bouton.classList.toggle(
@@ -939,9 +948,10 @@ formulaireJeu.addEventListener("submit", async (event) => {
     const nom = champNomJeu.value.trim();
     const description = document.getElementById("jeu-description").value.trim();
     const studio = document.getElementById("jeu-studio").value || null;
+    const categorie_id = document.getElementById("jeu-categorie").value;
     const fichier = champImageJeu.files[0];
 
-if (!id || !nom || !description || (!fichier && !jeuEnModification)) {
+if (!id || !nom || !description || !categorie_id || (!fichier && !jeuEnModification)) {
     alert("Veuillez remplir tous les champs obligatoires.");
     return;
 }
@@ -984,12 +994,15 @@ try {
         image = imagePublique.publicUrl;
     }
 
-    const donnees = {
-        nom: nom,
-        description: description,
-        image: image,
-        studio: studio
-    };
+    
+const donnees = {
+    nom: nom,
+    description: description,
+    image: image,
+    studio: studio,
+    categorie_id: categorie_id
+};
+
 
     const requete = jeuEnModification
         ? supabaseClient.from("jeux").update(donnees).eq("id", id)
@@ -1024,6 +1037,376 @@ try {
     }
 });
 /* LISTE DES JEUX ADMIN */
+
+
+/* IDENTIFIANT ET APERCU DES CATEGORIES */
+
+document.getElementById("categorie-nom")
+    .addEventListener("input", (event) => {
+
+        if (categorieEnModification) return;
+
+        document.getElementById("categorie-identifiant").value =
+            event.target.value
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+    });
+
+document.getElementById("categorie-image")
+    .addEventListener("change", (event) => {
+
+        const fichier = event.target.files[0];
+        const apercu = document.getElementById("categorie-apercu-image");
+
+        if (!fichier) return;
+
+        const lecteur = new FileReader();
+
+        lecteur.onload = () => {
+            apercu.src = lecteur.result;
+            apercu.hidden = false;
+        };
+
+        lecteur.readAsDataURL(fichier);
+    });
+
+/* GESTION DU FORMULAIRE DES CATEGORIES */
+
+const formulaireCategorie =
+    document.getElementById("formulaire-categorie");
+
+const boutonAjouterCategorie =
+    document.getElementById("ajouter-categorie");
+
+const boutonAnnulerCategorie =
+    document.getElementById("annuler-categorie");
+
+let categorieEnModification = null;
+
+boutonAjouterCategorie.addEventListener("click", () => {
+    categorieEnModification = null;
+    formulaireCategorie.reset();
+
+    document.getElementById("categorie-apercu-image").hidden = true;
+
+    formulaireCategorie.hidden = false;
+    boutonAjouterCategorie.hidden = true;
+});
+
+boutonAnnulerCategorie.addEventListener("click", () => {
+    categorieEnModification = null;
+    formulaireCategorie.reset();
+
+    formulaireCategorie.hidden = true;
+    boutonAjouterCategorie.hidden = false;
+});
+
+
+/* ENREGISTREMENT DES CATEGORIES */
+
+formulaireCategorie.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!administrateur) return;
+
+    const id = document.getElementById("categorie-identifiant").value.trim();
+    const nom = document.getElementById("categorie-nom").value.trim();
+    const description = document.getElementById("categorie-description").value.trim();
+    const ordre = Number(document.getElementById("categorie-ordre").value);
+    const fichier = document.getElementById("categorie-image").files[0];
+
+    if (!id || !nom || !Number.isInteger(ordre) || ordre < 0) {
+        alert("Merci de vérifier les champs obligatoires.");
+        return;
+    }
+
+    let image = categorieEnModification
+    ? categorieEnModification.image
+    : null;
+    let chemin = null;
+
+    const bouton = formulaireCategorie.querySelector('button[type="submit"]');
+    bouton.disabled = true;
+
+    try {
+        if (fichier) {
+            const formats = {
+                "image/jpeg": "jpg",
+                "image/png": "png",
+                "image/webp": "webp"
+            };
+
+            if (!formats[fichier.type] || fichier.size > 5 * 1024 * 1024) {
+                alert("Image JPG, PNG ou WEBP de 5 Mo maximum.");
+                return;
+            }
+
+            chemin = `${id}-${crypto.randomUUID()}.${formats[fichier.type]}`;
+
+            const { error: erreurImage } = await supabaseClient.storage
+                .from("categories-images")
+                .upload(chemin, fichier);
+
+            if (erreurImage) throw erreurImage;
+
+            const { data } = supabaseClient.storage
+                .from("categories-images")
+                .getPublicUrl(chemin);
+
+            image = data.publicUrl;
+        }
+
+        
+const { error } = categorieEnModification
+    ? await supabaseClient
+        .from("categories")
+        .update({
+            nom,
+            description,
+            ordre,
+            image
+        })
+        .eq("id", categorieEnModification.id)
+        .select("id")
+        .single()
+    : await supabaseClient
+        .from("categories")
+        .insert({
+            id,
+            nom,
+            description,
+            ordre,
+            image
+        });
+
+        if (error) {
+            if (chemin) {
+                await supabaseClient.storage
+                    .from("categories-images")
+                    .remove([chemin]);
+            }
+
+            throw error;
+        }
+
+   
+if (
+    categorieEnModification &&
+    fichier &&
+    categorieEnModification.image !== image
+) {
+    await supprimerImageCategorie(categorieEnModification.image);
+}
+     
+alert(
+    categorieEnModification
+        ? "La catégorie a bien été modifiée !"
+        : "La catégorie a bien été ajoutée !"
+);
+
+categorieEnModification = null;
+
+
+        formulaireCategorie.reset();
+        formulaireCategorie.hidden = true;
+        boutonAjouterCategorie.hidden = false;
+
+        document.getElementById("categorie-apercu-image").hidden = true;
+
+        await chargerCategoriesAdmin();
+
+    } catch (erreur) {
+        console.error(erreur);
+        alert("Impossible d'enregistrer la catégorie : " + erreur.message);
+    } finally {
+        bouton.disabled = false;
+    }
+});
+
+
+/* NETTOYAGE DES ILLUSTRATIONS DES CATEGORIES */
+
+async function supprimerImageCategorie(image) {
+    if (!image) return;
+
+    const { data } = supabaseClient.storage
+        .from("categories-images")
+        .getPublicUrl("");
+
+    const prefixe = data.publicUrl;
+
+    if (!image.startsWith(prefixe)) return;
+
+    const chemin = image.slice(prefixe.length);
+
+    if (!chemin || chemin.includes("/")) return;
+
+    const { error } = await supabaseClient.storage
+        .from("categories-images")
+        .remove([chemin]);
+
+    if (error) {
+        console.error("Erreur suppression illustration :", error);
+    }
+}
+
+async function chargerCategoriesAdmin() {
+    if (!administrateur) return;
+
+    const liste = document.getElementById("liste-categories-admin");
+
+    const { data, error } = await supabaseClient
+        .from("categories")
+        .select("*")
+        .order("ordre", { ascending: true })
+        .order("nom", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        liste.textContent = "Impossible de charger les catégories.";
+        return;
+    }
+
+    liste.replaceChildren();
+
+    if (data.length === 0) {
+        liste.textContent = "Aucune catégorie enregistrée.";
+        return;
+    }
+
+    data.forEach(categorie => {
+        const carte = document.createElement("div");
+        carte.className = "admin-jeu-carte";
+
+        carte.innerHTML = `
+            <img alt="">
+            <div class="admin-jeu-infos">
+                <h3></h3>
+                <p></p>
+                <span></span>
+            </div>
+            <div class="admin-jeu-actions">
+                
+<button type="button" class="modifier-categorie">
+
+                    ✏️ Modifier
+                </button>
+                <button type="button" class="supprimer-categorie">
+                    🗑️ Supprimer
+                </button>
+            </div>
+        `;
+
+        const image = carte.querySelector("img");
+
+        image.src = categorie.image || "assets/logo.png";
+        image.alt = categorie.nom;
+
+        carte.querySelector("h3").textContent = categorie.nom;
+        carte.querySelector("p").textContent = categorie.description || "";
+        carte.querySelector("span").textContent =
+            "Ordre d'affichage : " + categorie.ordre;
+
+        
+carte.querySelector(".modifier-categorie")
+    .addEventListener("click", () => {
+
+        categorieEnModification = categorie;
+        formulaireCategorie.reset();
+
+        document.getElementById("categorie-nom").value =
+            categorie.nom;
+
+        document.getElementById("categorie-identifiant").value =
+            categorie.id;
+
+        document.getElementById("categorie-description").value =
+            categorie.description || "";
+
+        document.getElementById("categorie-ordre").value =
+            categorie.ordre;
+
+        const apercu =
+            document.getElementById("categorie-apercu-image");
+
+        apercu.src = categorie.image || "assets/logo.png";
+        apercu.hidden = false;
+
+        formulaireCategorie.hidden = false;
+        boutonAjouterCategorie.hidden = true;
+
+        formulaireCategorie.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    
+carte.querySelector(".supprimer-categorie")
+    .addEventListener("click", async () => {
+
+        if (!administrateur) return;
+
+        if (!confirm(
+            `Supprimer définitivement la catégorie "${categorie.nom}" ? Les jeux associés seront conservés.`
+        )) return;
+
+        const { error } = await supabaseClient
+            .from("categories")
+            .delete()
+            .eq("id", categorie.id)
+            .select("id")
+            .single();
+
+        if (error) {
+            console.error(error);
+            alert("Impossible de supprimer la catégorie.");
+            return;
+        }
+
+        categorieEnModification = null;
+        formulaireCategorie.reset();
+        formulaireCategorie.hidden = true;
+        boutonAjouterCategorie.hidden = false;
+
+        await supprimerImageCategorie(categorie.image);
+        alert("La catégorie a bien été supprimée !");
+
+        await chargerCategoriesAdmin();
+    });
+        
+    liste.appendChild(carte);
+    });
+}
+
+
+
+/* CHARGEMENT DES CATEGORIES DANS LE FORMULAIRE JEU */
+
+async function chargerCategoriesJeux() {
+    const select = document.getElementById("jeu-categorie");
+
+    const { data, error } = await supabaseClient
+        .from("categories")
+        .select("id, nom")
+        .order("ordre", { ascending: true });
+
+    if (error) {
+        console.error("Erreur chargement catégories :", error);
+        return;
+    }
+
+    select.replaceChildren(
+        new Option("Sélectionner une catégorie", "")
+    );
+
+    data.forEach(categorie => {
+        select.add(new Option(categorie.nom, categorie.id));
+    });
+}
 
 async function chargerJeuxAdmin() {
     if (!administrateur) return;
@@ -1088,6 +1471,9 @@ carte.querySelector(".modifier-jeu").addEventListener("click", () => {
 
     document.getElementById("jeu-studio").value =
         jeu.studio || "";
+
+document.getElementById("jeu-categorie").value =
+    jeu.categorie_id || "";
 
     apercuImageJeu.src = jeu.image;
     apercuImageJeu.hidden = false;

@@ -78,7 +78,57 @@
     🎮 Gestion des jeux
 </button>
 
+<button type="button" class="admin-onglet"
+        data-panneau="categories">
+    🗂️ Gestion des catégories
+</button>
+
 </nav>
+
+
+<div id="panneau-categories" hidden>
+
+    <h2>🗂️ Gestion des catégories</h2>
+
+    <div class="admin-videos-actions">
+        <button type="button" id="ajouter-categorie">
+            ➕ Ajouter une catégorie
+        </button>
+    </div>
+
+    <div id="liste-categories-admin"></div>
+
+    <form id="formulaire-categorie" hidden>
+
+        <label for="categorie-nom">Nom de la catégorie *</label>
+        <input type="text" id="categorie-nom" required>
+
+        <label for="categorie-identifiant">Identifiant</label>
+        <input type="text" id="categorie-identifiant" readonly>
+
+        <label for="categorie-description">Description</label>
+        <textarea id="categorie-description" rows="4"></textarea>
+
+        <label for="categorie-ordre">Ordre d'affichage</label>
+        <input type="number" id="categorie-ordre" min="0" value="0">
+
+        <label for="categorie-image">Illustration de l'univers</label>
+        <input type="file" id="categorie-image"
+               accept="image/jpeg,image/png,image/webp">
+
+        <img id="categorie-apercu-image"
+             alt="Aperçu de la catégorie" hidden>
+
+        <div class="admin-videos-actions">
+            <button type="submit">💾 Enregistrer</button>
+            <button type="button" id="annuler-categorie">
+                Annuler
+            </button>
+        </div>
+
+    </form>
+
+</div>
 
 <div id="panneau-jeux" hidden>
 
@@ -102,6 +152,12 @@
 
     <label for="jeu-description">Description du jeu *</label>
     <textarea id="jeu-description" rows="4" required></textarea>
+
+    
+<label for="jeu-categorie">Catégorie du jeu *</label>
+<select id="jeu-categorie" required>
+    <option value="">Sélectionner une catégorie</option>
+</select>
 
     <label for="jeu-studio">Studio associé</label>
     <select id="jeu-studio">

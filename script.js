@@ -18,24 +18,25 @@ const listeJeux = document.getElementById("liste-jeux");
 
 if (listeJeux) {
 
-    const universAccueil = [
-    ...jeux.filter(jeu => !jeu.studio),
-    {
-        id: "eden-studio",
-        nom: "Eden Studio",
-        image: "assets/studios/eden-studio.png",
-        description: "Découvrez les jeux et les contenus dédiés à Eden Studio."
-    }
-];
+    const { data: universAccueil, error: erreurCategories } =
+    await supabaseClient
+        .from("categories")
+        .select("*")
+        .order("ordre", { ascending: true })
+        .order("nom", { ascending: true });
+
+if (erreurCategories) {
+    console.error("Erreur catégories :", erreurCategories.message);
+    listeJeux.textContent = "Impossible de charger les univers.";
+    return;
+}
 
 universAccueil.forEach(jeu => {
 
     const carte = document.createElement("a");
     carte.className = "game-card";
 
-    carte.href = jeu.id === "eden-studio"
-        ? "studio.html?id=eden-studio"
-        : `jeu.html?id=${encodeURIComponent(jeu.id)}`;
+    carte.href = `categorie.html?id=${encodeURIComponent(jeu.id)}`;
 
     carte.innerHTML = `
         <img alt="">
@@ -47,7 +48,7 @@ universAccueil.forEach(jeu => {
     `;
 
     const image = carte.querySelector("img");
-    image.src = jeu.image;
+    image.src = jeu.image || "assets/logo.png";
     image.alt = jeu.nom;
 
     carte.querySelector("h3").textContent = jeu.nom;
@@ -56,10 +57,7 @@ universAccueil.forEach(jeu => {
 
     paragraphes[0].textContent = jeu.description;
 
-    paragraphes[1].textContent =
-        jeu.id === "eden-studio"
-            ? "Découvrir le studio →"
-            : "Découvrir le jeu →";
+    paragraphes[1].textContent = "Découvrir l'univers →";
 
     listeJeux.appendChild(carte);
 
@@ -119,7 +117,7 @@ if (listeTutoriels && idPage === "phasmophobia") {
             id: "entites",
             nom: "👻 Guide des Entités",
             image: "assets/guides/entites.jpg",
-            description: "Preuves, caractéristiques et comportements des fantômes."
+            description: "Preuves, caractéristiques et comportements des fantômes. Cliquez ici pour découvrir toutes les entités →"
         },
         {
             id: "meteo",
@@ -344,6 +342,97 @@ if (mapHero) {
 
     }
 
+}
+/* CHARGEMENT DE LA PAGE CATEGORIE */
+
+const categorieHero = document.getElementById("categorie-hero");
+
+if (categorieHero) {
+
+    const categorieId = new URLSearchParams(
+        window.location.search
+    ).get("id");
+
+    const { data: categorie, error: erreurCategorie } =
+        await supabaseClient
+            .from("categories")
+            .select("*")
+            .eq("id", categorieId)
+            .single();
+
+    if (erreurCategorie || !categorie) {
+        window.location.href = "index.html#jeux";
+        return;
+    }
+
+    document.title = categorie.nom + " - Le Comptoir Gaming";
+
+    document.getElementById("categorie-title").textContent =
+        categorie.nom;
+
+    document.getElementById("categorie-description").textContent =
+        categorie.description || "";
+
+    document.getElementById("categorie-logo").src =
+        categorie.image || "assets/logo.png";
+const listeJeuxCategorie =
+    document.getElementById("liste-jeux-categorie");
+
+const jeuxCategorie = jeux.filter(jeu =>
+    jeu.categorie_id === categorieId && !jeu.studio
+);
+
+if (categorieId === "simulation") {
+    jeuxCategorie.push({
+        id: "eden-studio",
+        nom: "Eden Studio",
+        image: "assets/studios/eden-studio.png",
+        description: "Découvrez les jeux et les contenus dédiés à Eden Studio."
+    });
+}
+
+jeuxCategorie.forEach(jeu => {
+
+    const carte = document.createElement("a");
+    carte.className = "game-card";
+
+    carte.href = jeu.id === "eden-studio"
+        ? "studio.html?id=eden-studio"
+        : `jeu.html?id=${encodeURIComponent(jeu.id)}`;
+
+    carte.innerHTML = `
+        <img alt="">
+        <div class="game-card-content">
+            <h3></h3>
+            <p></p>
+            <p style="color: #ff269b; margin-top: 20px; font-weight: bold;"></p>
+        </div>
+    `;
+
+    carte.querySelector("img").src =
+        jeu.image || "assets/logo.png";
+
+    carte.querySelector("img").alt = jeu.nom;
+
+    carte.querySelector("h3").textContent = jeu.nom;
+
+    const paragraphes = carte.querySelectorAll("p");
+
+    paragraphes[0].textContent = jeu.description;
+
+    paragraphes[1].textContent =
+        jeu.id === "eden-studio"
+            ? "Découvrir le studio →"
+            : "Découvrir le jeu →";
+
+    listeJeuxCategorie.appendChild(carte);
+
+});
+
+if (jeuxCategorie.length === 0) {
+    listeJeuxCategorie.textContent =
+        "De nouveaux jeux seront bientôt disponibles dans cet univers.";
+}
 }
 /* CHARGEMENT DE LA PAGE EDEN STUDIO */
 
