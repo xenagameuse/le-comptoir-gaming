@@ -1363,6 +1363,9 @@ document.getElementById("entite-nom").readOnly = true;
         document.getElementById("entite-preuves-obligatoires").value =
             entite.preuves_obligatoires || "";
 
+            document.getElementById("entite-pouvoir").value =
+    entite.pouvoir || "";
+
         document.getElementById("entite-forces").value =
             entite.forces || "";
 
@@ -1478,6 +1481,7 @@ if (!nom) {
         const modifications = {
             preuves: document.getElementById("entite-preuves").value.trim(),
             preuves_obligatoires: document.getElementById("entite-preuves-obligatoires").value.trim(),
+            pouvoir: document.getElementById("entite-pouvoir").value.trim(),
             forces: document.getElementById("entite-forces").value.trim(),
             faiblesses: document.getElementById("entite-faiblesses").value.trim(),
             vitesse: document.getElementById("entite-vitesse").value.trim(),

@@ -1619,6 +1619,7 @@ fiche.appendChild(titre);
 const rubriques = [
     ["🔎 Preuves", infos.preuves],
     ["📌 Preuves obligatoires", infos.preuves_obligatoires],
+    ["✨ Pouvoir de l'entité", infos.pouvoir],
     ["💪 Forces", infos.forces],
     ["🛡️ Faiblesses", infos.faiblesses],
     ["⚡ Vitesse de déplacement", infos.vitesse],
