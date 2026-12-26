@@ -595,10 +595,35 @@ const formulaireVideo = document.getElementById("formulaire-video");
 const boutonAjouterVideo = document.getElementById("ajouter-video");
 const boutonAnnulerVideo = document.getElementById("annuler-video");
 const miniatureVideo = document.getElementById("video-miniature");
+async function chargerJeuxVideo() {
+    const select = document.getElementById("video-jeu");
 
-boutonAjouterVideo.addEventListener("click", () => {
+    const { data: jeux, error } = await supabaseClient
+        .from("jeux")
+        .select("id, nom")
+        .order("nom", { ascending: true });
+
+    if (error) {
+        console.error("Erreur chargement des jeux :", error.message);
+        return false;
+    }
+
+    select.innerHTML =
+        '<option value="">Sélectionner un jeu</option>';
+
+    jeux.forEach(jeu => {
+        const option = document.createElement("option");
+        option.value = jeu.id;
+        option.textContent = jeu.nom;
+        select.appendChild(option);
+    });
+
+    return true;
+}
+boutonAjouterVideo.addEventListener("click", async () => {
 
     if (!administrateur) return;
+    if (!(await chargerJeuxVideo())) return;
 videoEnModification = null;
 
 formulaireVideo.querySelector("h3").textContent =
@@ -844,10 +869,10 @@ async function chargerVideosAdmin() {
         await chargerVideosAdmin();
     });
     carte.querySelector(".modifier-video")
-    .addEventListener("click", () => {
+    .addEventListener("click", async () => {
 
         if (!administrateur) return;
-
+if (!(await chargerJeuxVideo())) return;
         videoEnModification = video.id;
 
         document.getElementById("video-titre").value =
