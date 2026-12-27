@@ -424,9 +424,10 @@ if (categorieHero) {
     document.getElementById("categorie-description").textContent =
         categorie.description || "";
 
-    document.getElementById("categorie-logo").src =
-        categorie.image || "assets/logo.png";
-const listeJeuxCategorie =
+    categorieHero.style.backgroundImage =
+    `url(${JSON.stringify(categorie.image || "assets/logo.png")})`;
+    categorieHero.dataset.univers = categorieId;
+    const listeJeuxCategorie =
     document.getElementById("liste-jeux-categorie");
 
 const jeuxCategorie = jeux.filter(jeu =>
