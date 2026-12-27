@@ -852,30 +852,30 @@ body {
 
 /* GESTION DES ENTITES PHASMOPHOBIA */
 
-#liste-entites-admin {
+:is(#liste-entites-admin, #liste-maps-admin, #liste-meteo-admin, #liste-objets-maudits-admin) {
     display: grid;
     gap: 12px;
     margin-top: 20px;
 }
 
-#liste-entites-admin[hidden],
-#formulaire-entite[hidden] {
+:is(#liste-entites-admin, #liste-maps-admin, #liste-meteo-admin, #liste-objets-maudits-admin)[hidden],
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit)[hidden] {
     display: none;
 }
 
-#liste-entites-admin .admin-jeu-carte {
+:is(#liste-entites-admin, #liste-maps-admin, #liste-meteo-admin, #liste-objets-maudits-admin) .admin-jeu-carte {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
 
-#liste-entites-admin .admin-jeu-infos {
+:is(#liste-entites-admin, #liste-maps-admin, #liste-meteo-admin, #liste-objets-maudits-admin) .admin-jeu-infos {
     flex: 1;
     min-width: 0;
 }
 
-#formulaire-entite {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -886,14 +886,14 @@ body {
     border-radius: 15px;
 }
 
-#formulaire-entite label {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) label {
     color: #ffffff;
     font-weight: 600;
     margin-top: 8px;
 }
-
-#formulaire-entite input,
-#formulaire-entite textarea {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) select,
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) input,
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) textarea {
     width: 100%;
     box-sizing: border-box;
     padding: 14px;
@@ -905,16 +905,16 @@ body {
     line-height: 1.6;
 }
 
-#formulaire-entite textarea {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) textarea {
     resize: vertical;
 }
 
-#formulaire-entite input:focus,
-#formulaire-entite textarea:focus {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) input:focus,
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) textarea:focus {
     outline: 2px solid #9146ff;
 }
 
-#formulaire-entite .admin-videos-actions {
+:is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) .admin-videos-actions {
     margin-top: 15px;
     display: flex;
     flex-wrap: wrap;
@@ -922,12 +922,12 @@ body {
 }
 
 @media (max-width: 600px) {
-    #liste-entites-admin .admin-jeu-carte {
+    :is(#liste-entites-admin, #liste-maps-admin, #liste-meteo-admin, #liste-objets-maudits-admin) .admin-jeu-carte {
         flex-direction: column;
         align-items: stretch;
     }
 
-    #formulaire-entite {
+    :is(#formulaire-entite, #formulaire-map, #formulaire-meteo, #formulaire-objet-maudit) {
         padding: 15px;
     }
 }

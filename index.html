@@ -13,7 +13,7 @@
 <script src="script.js" defer></script>
 <script src="statistiques.js" defer></script>
 </head>
-<body>
+<body class="page-accueil">
 
     <header class="header">
 
@@ -28,7 +28,6 @@
         <nav class="navigation">
             <a href="index.html">Accueil</a>
             <a href="#jeux">Nos découvertes</a>
-            <a href="#actualites">Actualités</a>
             <a href="#reseaux">Nos réseaux</a>
         </nav>
 
@@ -36,48 +35,28 @@
 
     <main>
 
-        <section class="hero">
+        <section id="jeux" class="accueil-univers">
 
-            <span class="hero-badge">
-                L'UNIVERS GAMING XENA & NARKO
-            </span>
+    <h2 class="accueil-titre">
+        Choisissez votre univers
+    </h2>
 
-            <h2>Bienvenue au<br>
-                <span>Comptoir Gaming</span>
-            </h2>
+    <div class="accueil-scene">
 
-            <p>
-                Retrouvez nos tutoriels, nos vidéos,
-                nos astuces et toutes les informations
-                sur vos jeux préférés.
-            </p>
+        <img
+            src="assets/accueil/famille.png"
+            alt="Xena & Narko"
+            class="accueil-famille"
+        >
 
-            <a href="#jeux" class="hero-button">
-                Voir nos découvertes
-            </a>
+        <div id="liste-jeux"
+             class="games-grid accueil-univers-grille">
+        </div>
 
-        </section>
+    </div>
 
-        <section id="jeux" class="section">
+</section>
 
-            <h2>🎮 Choisis ton univers</h2>
-
-            <p>
-                Sélectionne un jeu pour découvrir
-                tous nos contenus.
-            </p>
-
-            <div id="liste-jeux" class="games-grid"></div>
-
-        </section>
-
-        <section id="actualites" class="section">
-
-            <h2>📰 Dernières actualités</h2>
-
-            <div id="liste-actualites"></div>
-
-        </section>
 
     </main>
 

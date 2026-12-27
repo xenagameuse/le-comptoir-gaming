@@ -385,6 +385,9 @@ document.getElementById("panneau-categories").hidden =
 document.getElementById("panneau-entites").hidden =
     nom !== "entites";
 
+    document.getElementById("panneau-maps").hidden =
+    nom !== "maps";
+
     if (nom === "videos") {
     chargerVideosAdmin();
 }
@@ -401,7 +404,9 @@ if (nom === "categories") {
 if (nom === "entites") {
     chargerEntitesAdmin();
 }
-
+if (nom === "maps") {
+    chargerMapsAdmin();
+}
     document.querySelectorAll(".admin-onglet").forEach(bouton => {
         bouton.classList.toggle(
             "actif",
@@ -1456,7 +1461,223 @@ document.getElementById("ajouter-entite")
 
         document.getElementById("entite-nom").focus();
     });
+/* CHARGEMENT DES MAPS */
 
+async function chargerMapsAdmin() {
+
+    const liste = document.getElementById("liste-maps-admin");
+
+    liste.textContent = "Chargement des maps...";
+
+    const { data: maps, error } = await supabaseClient
+        .from("maps_phasmophobia")
+        .select("*")
+        .order("ordre", { ascending: true })
+        .order("nom", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        liste.textContent = "Impossible de charger les maps.";
+        return;
+    }
+
+    liste.innerHTML = "";
+
+    if (!maps || maps.length === 0) {
+        liste.textContent = "Aucune map enregistrée.";
+        return;
+    }
+
+    maps.forEach(map => {
+
+        const carte = document.createElement("div");
+        carte.className = "admin-jeu-carte";
+
+        const infos = document.createElement("div");
+        infos.className = "admin-jeu-infos";
+
+        const titre = document.createElement("h3");
+        titre.textContent = map.nom;
+
+        const details = document.createElement("p");
+        details.textContent = `${map.taille || "Non renseignée"} • ${map.pieces ?? "?"} pièces • ${map.etages ?? "?"} niveaux`;
+
+        infos.append(titre, details);
+        carte.appendChild(infos);
+        liste.appendChild(carte);
+    });
+}
+    /* AJOUT D'UNE NOUVELLE MAP */
+
+document.getElementById("ajouter-map")
+    .addEventListener("click", () => {
+
+        if (!administrateur) return;
+
+        const formulaire = document.getElementById("formulaire-map");
+
+        formulaire.reset();
+
+        delete formulaire.dataset.mapId;
+
+        document.getElementById("liste-maps-admin").hidden = true;
+
+        formulaire.hidden = false;
+
+        formulaire.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        document.getElementById("map-nom").focus();
+    });
+
+
+/* ANNULATION DU FORMULAIRE MAP */
+
+document.getElementById("annuler-map")
+    .addEventListener("click", () => {
+
+        const formulaire = document.getElementById("formulaire-map");
+
+        formulaire.reset();
+
+        delete formulaire.dataset.mapId;
+
+        formulaire.hidden = true;
+
+        document.getElementById("liste-maps-admin").hidden = false;
+    });
+/* ENREGISTREMENT DES MAPS */
+
+document.getElementById("formulaire-map")
+    .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (!administrateur) return;
+
+        const formulaire = event.currentTarget;
+        const id = formulaire.dataset.mapId;
+
+        const bouton = formulaire.querySelector('button[type="submit"]');
+
+        const fichierImage = document.getElementById("map-image").files[0];
+
+        const fichiersPlans = Array.from(
+            document.getElementById("map-plan").files
+        );
+
+        const formats = {
+            "image/jpeg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp"
+        };
+
+        const fichiers = [
+            ...(fichierImage ? [fichierImage] : []),
+            ...fichiersPlans
+        ];
+
+        for (const fichier of fichiers) {
+            if (!formats[fichier.type] || fichier.size > 5 * 1024 * 1024) {
+                alert("Image invalide : JPEG, PNG ou WEBP, 5 Mo maximum.");
+                return;
+            }
+        }
+
+        const controles = [
+            bouton,
+            document.getElementById("annuler-map"),
+            document.getElementById("ajouter-map")
+        ];
+
+        controles.forEach(element => element.disabled = true);
+
+        const stockage = supabaseClient.storage.from("phasmophobia-images");
+
+        async function importerImage(fichier, dossier) {
+
+            const chemin = `${dossier}/${crypto.randomUUID()}.${formats[fichier.type]}`;
+
+            const { error } = await stockage.upload(chemin, fichier);
+
+            if (error) throw error;
+
+            const { data } = stockage.getPublicUrl(chemin);
+
+            return data.publicUrl;
+        }
+
+        try {
+
+            let image = null;
+            let plans = [];
+
+            if (id) {
+                const { data, error } = await supabaseClient
+                    .from("maps_phasmophobia")
+                    .select("image, plans")
+                    .eq("id", id)
+                    .single();
+
+                if (error) throw error;
+
+                image = data.image;
+                plans = data.plans || [];
+            }
+
+            if (fichierImage) {
+                image = await importerImage(fichierImage, "maps/images");
+            }
+
+            if (fichiersPlans.length > 0) {
+
+                plans = [];
+
+                for (const fichier of fichiersPlans) {
+                    plans.push(await importerImage(fichier, "maps/plans"));
+                }
+            }
+
+            const donnees = {
+                nom: document.getElementById("map-nom").value.trim(),
+                taille: document.getElementById("map-taille").value,
+                pieces: document.getElementById("map-pieces").valueAsNumber || null,
+                etages: document.getElementById("map-etages").valueAsNumber || null,
+                description: document.getElementById("map-description").value.trim(),
+                image: image,
+                plans: plans,
+                date_modification: new Date().toISOString()
+            };
+
+            const requete = id
+                ? supabaseClient.from("maps_phasmophobia").update(donnees).eq("id", id)
+                : supabaseClient.from("maps_phasmophobia").insert(donnees);
+
+            const { error } = await requete.select("id").single();
+
+            if (error) throw error;
+
+            alert("Map enregistrée avec succès !");
+            await chargerMapsAdmin();
+
+            formulaire.reset();
+            delete formulaire.dataset.mapId;
+            formulaire.hidden = true;
+
+            document.getElementById("liste-maps-admin").hidden = false;
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Erreur : " + error.message);
+
+        } finally {
+
+            controles.forEach(element => element.disabled = false);
+        }
+    });
 
 /* ENREGISTREMENT DES ENTITES */
 

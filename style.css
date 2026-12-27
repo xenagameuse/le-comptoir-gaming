@@ -2197,3 +2197,421 @@ footer p {
 #classeur-gaming .ouvrir-video {
     padding: 6px;
 }
+/* NOUVEL ACCUEIL DU COMPTOIR GAMING */
+
+.accueil-univers {
+    position: relative;
+    padding: 25px 2% 0;
+    background: url("assets/accueil/fond-accueil.png")
+        center center / cover no-repeat;
+    overflow: hidden;
+    scroll-margin-top: 110px;
+}
+
+.accueil-titre {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 64px);
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 15px #210c35;
+}
+
+.accueil-scene {
+    position: relative;
+    min-height: clamp(500px, 43vw, 760px);
+    display: flex;
+    align-items: center;
+}
+
+.accueil-famille {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 58%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 0 20px #ff269b40);
+}
+
+/* GRILLE DES UNIVERS */
+
+#liste-jeux.accueil-univers-grille {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 46%;
+    row-gap: 22px;
+}
+
+/* CARTES DES UNIVERS */
+
+.accueil-univers-grille .game-card {
+    position: relative;
+    height: clamp(135px, 11vw, 200px);
+    border: 2px solid #b65cff;
+    border-radius: 20px;
+    background: #1c1329;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s,
+                border-color 0.3s;
+}
+
+.accueil-univers-grille .game-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.accueil-univers-grille .game-card-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    background: linear-gradient(
+        transparent 30%,
+        #100b19dd 100%
+    );
+}
+
+.accueil-univers-grille .game-card-content h3 {
+    font-size: clamp(20px, 2.2vw, 34px);
+    margin: 0;
+    color: white;
+    font-weight: 800;
+}
+
+.accueil-univers-grille .game-card-content p {
+    display: none;
+}
+
+.accueil-univers-grille .game-card:hover,
+.accueil-univers-grille .game-card:focus-visible {
+    transform: scale(1.025);
+    border-color: #ff269b;
+    box-shadow: 0 0 22px #ff269b99;
+}
+
+/* VERSION TABLETTE ET TÉLÉPHONE */
+
+@media (max-width: 1000px) {
+
+    .accueil-univers {
+        padding: 25px 15px;
+        scroll-margin-top: 180px;
+    }
+
+    .accueil-scene {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .accueil-famille {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 90%;
+        max-width: 650px;
+        height: auto;
+    }
+
+    #liste-jeux.accueil-univers-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .accueil-univers-grille .game-card {
+        height: clamp(110px, 22vw, 210px);
+    }
+
+    .accueil-univers-grille .game-card-content {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    #liste-jeux.accueil-univers-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accueil-univers-grille .game-card {
+        transition: none;
+    }
+}
+/* ACCUEIL ADAPTÉ À LA HAUTEUR DE L'ÉCRAN */
+
+@media (min-width: 1001px) {
+
+    .page-accueil {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-accueil .header {
+        padding: 10px 5%;
+    }
+
+    .page-accueil .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .page-accueil main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-accueil .accueil-univers {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 15px 2% 0;
+    }
+
+    .page-accueil .accueil-titre {
+        font-size: clamp(28px, 3vw, 48px);
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .page-accueil .accueil-scene {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .page-accueil .accueil-famille {
+        width: 50%;
+        bottom: -12px;
+    }
+
+    #liste-jeux.accueil-univers-grille {
+        row-gap: 12px;
+    }
+
+    .accueil-univers-grille .game-card {
+        height: clamp(95px, 14svh, 160px);
+    }
+
+    .accueil-univers-grille:has(.game-card:nth-child(9))
+    .game-card {
+        height: clamp(75px, 12svh, 130px);
+    }
+
+    .accueil-univers-grille .game-card-content {
+        padding: 12px;
+    }
+
+    .accueil-univers-grille .game-card-content h3 {
+        font-size: clamp(18px, 1.5vw, 28px);
+    }
+
+    /* PIED DE PAGE COMPACT */
+
+    .page-accueil footer {
+        padding: 14px 4%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .page-accueil footer img {
+        display: none;
+    }
+
+    .page-accueil footer h2 {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .page-accueil .social-links {
+        margin: 0;
+        gap: 10px;
+    }
+
+    .page-accueil .social-links a {
+        padding: 7px 15px;
+        font-size: 13px;
+    }
+
+    .page-accueil footer p {
+        font-size: 12px;
+    }
+}
+/* TRAITS NEON DU TITRE D'ACCUEIL */
+
+.accueil-titre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2.4vw, 40px);
+    z-index: 4;
+}
+
+.accueil-titre::before,
+.accueil-titre::after {
+    content: "";
+    width: clamp(25px, 8vw, 150px);
+    height: 3px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ff269b,
+                0 0 20px #9146ff;
+}
+
+.accueil-titre::before {
+    background: linear-gradient(
+        to right,
+        transparent,
+        #9146ff,
+        #ffffff
+    );
+}
+
+.accueil-titre::after {
+    background: linear-gradient(
+        to left,
+        transparent,
+        #9146ff,
+        #ffffff
+    );
+}
+/* ANIMATIONS DES CATEGORIES DE L'ACCUEIL */
+
+.page-accueil .accueil-univers-grille .game-card h3::after {
+    content: "Découvrir l'univers →";
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #f0c5ff;
+    margin-top: 4px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Animation de la bordure */
+
+.page-accueil .accueil-univers-grille .game-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.page-accueil .accueil-univers-grille .game-card:hover,
+.page-accueil .accueil-univers-grille .game-card:focus-visible {
+    border-color: #ff45cb;
+    box-shadow: 0 0 20px #bd46ff99;
+}
+
+/* Zoom léger de l'image */
+
+.page-accueil .accueil-univers-grille .game-card img {
+    transition: transform 0.4s ease;
+}
+
+.page-accueil .accueil-univers-grille .game-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Animation du texte */
+
+.page-accueil .accueil-univers-grille .game-card:hover h3::after {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+/* Respect des préférences d'accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-accueil .accueil-univers-grille .game-card,
+    .page-accueil .accueil-univers-grille .game-card img,
+    .page-accueil .accueil-univers-grille .game-card h3::after {
+        transition: none;
+        transform: none !important;
+    }
+}
+/* Alignement des textes de toutes les catégories */
+
+@media (min-width: 1001px) {
+    .page-accueil .accueil-univers-grille
+    .game-card h3 {
+        padding-left: 30px;
+    }
+}
+/* ACCUEIL - VERSION MOBILE */
+
+@media (max-width: 600px) {
+
+    .page-accueil .accueil-univers-grille {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .page-accueil .accueil-univers-grille .game-card {
+        width: 100%;
+        height: 115px;
+        min-height: 115px;
+        box-sizing: border-box;
+        border-radius: 12px;
+    }
+
+    .page-accueil .accueil-univers-grille .game-card-content {
+        padding: 10px;
+    }
+
+    .page-accueil .accueil-univers-grille .game-card h3 {
+        font-size: 17px;
+        line-height: 1.2;
+        padding-left: 0;
+    }
+
+    .page-accueil .accueil-univers-grille .game-card h3::after {
+        font-size: 10px;
+        margin-top: 5px;
+    }
+
+    /* Dernière catégorie sur toute la largeur
+       lorsque le nombre de catégories est impair */
+
+    .page-accueil .accueil-univers-grille
+    .game-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+/* CORRECTION DE LA GRILLE MOBILE */
+
+@media (max-width: 600px) {
+
+    .page-accueil .accueil-univers-grille {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .page-accueil .accueil-univers-grille .game-card {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-width: 0;
+    }
+
+    .page-accueil .accueil-univers-grille
+    .game-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1 !important;
+    }
+}

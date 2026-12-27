@@ -88,8 +88,75 @@
     👻 Gestion des entités
 </button>
 
-</nav>
+<button type="button" class="admin-onglet"
+        data-panneau="maps">
+    🗺️ Gestion des maps
+</button>
 
+<button type="button" class="admin-onglet"
+        data-panneau="meteo">
+    🌦️ Gestion de la météo
+</button>
+
+<button type="button" class="admin-onglet"
+        data-panneau="objets-maudits">
+    🔮 Gestion des objets maudits
+</button>
+</nav>
+<div id="panneau-maps" hidden>
+
+    <h2>🗺️ Gestion des maps de Phasmophobia</h2>
+
+    <p>Consultez, ajoutez, modifiez et supprimez les maps de Phasmophobia.</p>
+
+    <div class="admin-videos-actions">
+        <button type="button" id="ajouter-map">
+            ➕ Ajouter une map
+        </button>
+    </div>
+
+    <div id="liste-maps-admin"></div>
+
+    <form id="formulaire-map" hidden>
+
+    <label for="map-nom">🗺️ Nom de la map</label>
+    <input type="text" id="map-nom" required>
+
+    <label for="map-taille">📏 Taille de la map</label>
+    <select id="map-taille">
+        <option value="Petite">Petite</option>
+        <option value="Moyenne">Moyenne</option>
+        <option value="Grande">Grande</option>
+    </select>
+
+    <label for="map-pieces">🚪 Nombre de pièces</label>
+    <input type="number" id="map-pieces" min="1">
+
+    <label for="map-etages">🏠 Nombre de niveaux</label>
+    <input type="number" id="map-etages" min="1">
+
+    <label for="map-description">📝 Description</label>
+    <textarea id="map-description" rows="5"></textarea>
+
+    <label for="map-image">🖼️ Image principale de la map</label>
+<input type="file" id="map-image"
+       accept="image/png,image/jpeg,image/webp">
+
+<label for="map-plan">📐 Plans de la map</label>
+<input type="file" id="map-plan"
+       accept="image/png,image/jpeg,image/webp" multiple>
+
+    <div class="admin-videos-actions">
+        <button type="submit">💾 Enregistrer</button>
+
+        <button type="button" id="annuler-map">
+            Annuler
+        </button>
+    </div>
+
+</form>
+
+</div>
 
 <div id="panneau-entites" hidden>
 

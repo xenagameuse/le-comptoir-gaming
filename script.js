@@ -31,7 +31,56 @@ if (erreurCategories) {
     return;
 }
 
-universAccueil.forEach(jeu => {
+const imagesUnivers = {
+    "horreur": "assets/accueil/horreur.png",
+    "simulation": "assets/accueil/simulation.png",
+    "sport": "assets/accueil/sport.png",
+    "survie": "assets/accueil/survie.png",
+    "action-aventure": "assets/accueil/aventure.png",
+    "aventure": "assets/accueil/aventure.png",
+    "gestion-strategie": "assets/accueil/gestion-strategie.png",
+    "detente": "assets/accueil/detente.png",
+    "course": "assets/accueil/course.png",
+    "autres-jeux": "assets/accueil/autres-jeux.png"
+};
+
+const ordreUnivers = [
+    "horreur",
+    "simulation",
+    "sport",
+    "survie",
+    "action-aventure",
+    "gestion-strategie",
+    "course",
+    "detente",
+    "autres-jeux"
+];
+
+function cleUnivers(univers) {
+    const normaliser = valeur => String(valeur || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+    const id = normaliser(univers.id);
+
+    return imagesUnivers[id]
+        ? id
+        : normaliser(univers.nom);
+}
+
+function positionUnivers(univers) {
+    const position = ordreUnivers.indexOf(cleUnivers(univers));
+    return position === -1 ? ordreUnivers.length : position;
+}
+
+const universTries = [...universAccueil].sort(
+    (a, b) => positionUnivers(a) - positionUnivers(b)
+);
+
+universTries.forEach(jeu => {
 
     const carte = document.createElement("a");
     carte.className = "game-card";
@@ -48,7 +97,9 @@ universAccueil.forEach(jeu => {
     `;
 
     const image = carte.querySelector("img");
-    image.src = jeu.image || "assets/logo.png";
+    image.src = imagesUnivers[cleUnivers(jeu)]
+    || jeu.image
+    || "assets/logo.png";
     image.alt = jeu.nom;
 
     carte.querySelector("h3").textContent = jeu.nom;
