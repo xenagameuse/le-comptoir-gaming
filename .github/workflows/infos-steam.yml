@@ -1,0 +1,205 @@
+name: Actualisation des informations Steam
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: infos-steam
+  cancel-in-progress: false
+
+jobs:
+  actualisation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Recuperer les informations Steam
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          def recuperer(url, headers=None):
+              requete = urllib.request.Request(
+                  url, headers=headers or {}
+              )
+              with urllib.request.urlopen(requete, timeout=30) as reponse:
+                  return json.load(reponse)
+
+          supabase = os.environ["SUPABASE_URL"].rstrip("/")
+          cle = os.environ["SUPABASE_ANON_KEY"]
+
+          headers = {"apikey": cle}
+
+          if cle.startswith("eyJ"):
+              headers["Authorization"] = "Bearer " + cle
+
+          jeux = recuperer(
+              supabase + "/rest/v1/jeux"
+              "?select=id,steam_app_id,steam_actualites_actives"
+              "&steam_app_id=not.is.null",
+              headers
+          )
+
+          fichier = Path("data/infos-steam.json")
+          fichier.parent.mkdir(parents=True, exist_ok=True)
+
+          anciennes = {}
+
+          if fichier.exists():
+              anciennes = json.loads(
+                  fichier.read_text(encoding="utf-8")
+              )
+
+          resultat = {}
+
+          for jeu in jeux:
+              app_id = str(jeu["steam_app_id"])
+
+              if not app_id.isdigit() or not 0 < int(app_id) <= 4294967295:
+                  continue
+
+              print("Traitement :", jeu["id"])
+
+              fiche = anciennes.get(
+                  app_id, {"infos": {}, "actualites": []}
+              )
+
+              try:
+                  donnees = recuperer(
+                      "https://store.steampowered.com/api/appdetails"
+                      f"?appids={app_id}&cc=fr&l=french"
+                  )
+
+                  application = donnees.get(app_id, {})
+
+                  if application.get("success"):
+                      data = application["data"]
+
+                      genres = [
+                          g["description"]
+                          for g in data.get("genres", [])
+                      ]
+
+                      categories = data.get("categories", [])
+                      modes = []
+
+                      noms_modes = {
+                          1: "Multijoueur",
+                          2: "Solo",
+                          9: "Cooperation",
+                          36: "JcJ en ligne",
+                          38: "Cooperation en ligne",
+                          39: "Cooperation locale"
+                      }
+
+                      for categorie in categories:
+                          identifiant = categorie.get("id")
+
+                          if identifiant in noms_modes:
+                              modes.append(
+                                  noms_modes[identifiant]
+                              )
+
+                      plateformes = [
+                          nom
+                          for nom, disponible
+                          in data.get("platforms", {}).items()
+                          if disponible
+                      ]
+
+                      fiche["infos"] = {
+                          "developpeur": ", ".join(
+                              data.get("developers", [])
+                          ),
+                          "editeur": ", ".join(
+                              data.get("publishers", [])
+                          ),
+                          "date_sortie": data.get(
+                              "release_date", {}
+                          ).get("date", ""),
+                          "genre": ", ".join(genres),
+                          "modes_jeu": ", ".join(modes),
+                          "plateformes": ", ".join(plateformes)
+                      }
+
+              except Exception as erreur:
+                  print("Informations indisponibles :", type(erreur).__name__)
+
+              time.sleep(2)
+
+              if jeu.get("steam_actualites_actives"):
+                  try:
+                      news = recuperer(
+                          "https://api.steampowered.com/"
+                          "ISteamNews/GetNewsForApp/v2/"
+                          f"?appid={app_id}&count=20&maxlength=1"
+                          "&feeds=steam_community_announcements"
+                      )
+
+                      articles = news.get(
+                          "appnews", {}
+                      ).get("newsitems", [])
+
+                      fiche["actualites"] = [
+                          {
+                              "id": article.get("gid"),
+                              "titre": " ".join(
+                                  article.get("title", "").split()[:20]
+                              ),
+                              "date": article.get("date"),
+                              "source": "Steam"
+                          }
+                          for article in articles
+                      ]
+
+                  except Exception as erreur:
+                      print("Actualites indisponibles :", type(erreur).__name__)
+
+                  time.sleep(2)
+
+              else:
+                  fiche["actualites"] = []
+
+              resultat[app_id] = fiche
+
+          fichier.write_text(
+              json.dumps(
+                  resultat,
+                  ensure_ascii=False,
+                  indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          print("Nombre de jeux traites :", len(resultat))
+          PY
+
+      - name: Enregistrer les informations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/infos-steam.json
+
+          if git diff --cached --quiet; then
+            echo "Aucune modification"
+          else
+            git commit -m "Actualisation des informations Steam"
+            git pull --rebase origin main
+            git push origin main
+          fi
