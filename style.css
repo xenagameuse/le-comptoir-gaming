@@ -3091,3 +3091,880 @@ footer p {
     }
 
 }
+/* NOUVEAU DESIGN DU CLASSEUR GAMING */
+
+.page-jeu .classeur-gaming {
+    background: linear-gradient(145deg, #45154c, #130819);
+    border: 2px solid #d62aaa;
+    border-radius: 22px;
+    box-shadow:
+        0 0 20px #ff269b40,
+        0 20px 40px #00000090;
+}
+
+.page-jeu .classeur-couverture {
+    background: linear-gradient(110deg, #351042, #240b30);
+    border: 1px solid #b9439f;
+    box-shadow: inset -15px 0 25px #00000050;
+}
+
+.page-jeu .classeur-pages {
+    background: #290d35;
+    border: 1px solid #b9439f;
+    box-shadow: none;
+}
+
+.page-jeu .classeur-pages > .section {
+    background: linear-gradient(90deg, #1d0928, #351042);
+}
+
+/* ILLUSTRATION DU JEU */
+
+.page-jeu #classeur-image-jeu {
+    width: 100% !important;
+    max-width: 650px !important;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 14px !important;
+    border: 2px solid #ef36b8;
+    margin-bottom: 15px;
+    filter: none;
+    box-shadow: 0 0 20px #ff269b30;
+}
+
+.page-jeu #classeur-titre {
+    color: white;
+    background: none;
+    font-size: clamp(24px, 3vw, 42px);
+    text-align: left;
+    width: 100%;
+}
+
+/* PRESENTATION DU JEU */
+
+.page-jeu #presentation-description {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #f3e7f8;
+}
+
+.page-jeu #presentation > h2 {
+    border-bottom: 2px solid #e32ba6;
+}
+
+/* ALIGNEMENT DE LA PAGE GAUCHE SUR PC */
+
+@media (min-width: 1025px) {
+
+    .page-jeu .classeur-couverture {
+        justify-content: flex-start;
+        padding: 45px;
+    }
+
+}
+/* COINS METALLIQUES DU CLASSEUR */
+
+.page-jeu .classeur-coins {
+    position: absolute;
+    inset: -3px;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.page-jeu .classeur-coins .coin {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    filter: drop-shadow(0 3px 4px #00000090);
+}
+
+.page-jeu .coin.haut-gauche {
+    top: 0;
+    left: 0;
+    border-top: 8px solid #f4e4ff;
+    border-left: 8px solid #b7a3c4;
+    border-radius: 22px 0 0 0;
+}
+
+.page-jeu .coin.haut-droite {
+    top: 0;
+    right: 0;
+    border-top: 8px solid #f4e4ff;
+    border-right: 8px solid #b7a3c4;
+    border-radius: 0 22px 0 0;
+}
+
+.page-jeu .coin.bas-gauche {
+    bottom: 0;
+    left: 0;
+    border-bottom: 8px solid #c9b6d6;
+    border-left: 8px solid #f4e4ff;
+    border-radius: 0 0 0 22px;
+}
+
+.page-jeu .coin.bas-droite {
+    bottom: 0;
+    right: 0;
+    border-bottom: 8px solid #c9b6d6;
+    border-right: 8px solid #f4e4ff;
+    border-radius: 0 0 22px 0;
+}
+
+/* ANNEAUX METALLIQUES RENFORCES */
+
+.page-jeu .classeur-anneaux span {
+    width: 52px;
+    height: 24px;
+    border: 6px solid #a69ab4;
+    border-top-color: #fff5ff;
+    border-bottom-color: #65566e;
+    box-shadow:
+        0 4px 8px #00000090,
+        0 0 5px #ff8edb50;
+}
+
+.page-jeu .classeur-anneaux span:nth-child(n+5) {
+    display: none;
+}
+/* NOUVEAUX INTERCALAIRES DU CLASSEUR */
+
+.page-jeu .classeur-intercalaires .intercalaire {
+    writing-mode: horizontal-tb !important;
+    background: linear-gradient(135deg, #57216e, #351042);
+    border: 2px solid #ad48cc;
+    border-radius: 0 14px 14px 0;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    opacity: 1;
+    text-align: center;
+}
+
+.page-jeu .classeur-intercalaires .intercalaire.actif {
+    background: linear-gradient(135deg, #ff269b, #b80c70);
+    border-color: #ff83ce;
+    box-shadow: 0 0 15px #ff269b60;
+}
+
+.page-jeu .classeur-intercalaires .intercalaire:hover {
+    background: linear-gradient(135deg, #a133a4, #571573);
+}
+
+/* POSITIONNEMENT DES INTERCALAIRES SUR PC */
+
+@media (min-width: 1025px) {
+
+    .page-jeu .classeur-gaming {
+        width: calc(100% - 320px);
+        padding: 14px;
+        overflow: visible;
+    }
+
+    .page-jeu .classeur-intercalaires {
+        position: absolute;
+        top: 40px;
+        left: 100%;
+        right: auto;
+        width: 140px;
+        gap: 12px;
+    }
+
+    .page-jeu .classeur-intercalaires .intercalaire {
+        width: 100%;
+        height: 54px;
+        padding: 8px;
+    }
+
+    .page-jeu .classeur-anneaux {
+        left: 50%;
+        width: 52px;
+        transform: translateX(-50%);
+    }
+
+}
+/* FINITIONS REALISTES DU CLASSEUR */
+
+@media (min-width: 1025px) {
+
+    .page-jeu .classeur-gaming {
+        max-width: 1450px;
+        margin-bottom: 100px;
+        left: -50px;
+        padding: 14px;
+        border: 3px solid #a92b94;
+        border-radius: 26px;
+
+        background: linear-gradient(
+            135deg, #481c4c, #16091e, #35103f
+        );
+
+        box-shadow:
+            inset 0 0 8px #f34bc280,
+            0 8px 0 #120617,
+            0 15px 35px #00000090;
+    }
+
+    /* PAGES DU CLASSEUR */
+
+    .page-jeu .classeur-couverture {
+        border-radius: 16px 8px 8px 16px;
+
+        background: linear-gradient(
+            90deg, #260d32, #37113f 45%, #19091f
+        );
+
+        box-shadow:
+            inset 0 0 20px #00000070,
+            inset -22px 0 25px #00000060;
+    }
+
+    .page-jeu .classeur-pages {
+        border-radius: 8px 16px 16px 8px;
+
+        background: linear-gradient(
+            90deg, #19091f, #37113f 30%, #260d32
+        );
+
+        box-shadow: inset 0 0 20px #00000070;
+    }
+
+    .page-jeu .classeur-pages > .section {
+        background: transparent;
+        border-radius: 8px 16px 16px 8px;
+    }
+
+    /* BORDURES INTERIEURES COUSUES */
+
+    .page-jeu .classeur-couverture::before,
+    .page-jeu .classeur-pages::before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px dashed #bb489b90;
+        border-radius: 13px;
+        pointer-events: none;
+    }
+
+    /* RELIURE CENTRALE SUR TOUTE LA HAUTEUR */
+
+    .page-jeu .classeur-anneaux {
+        top: 14px;
+        bottom: 14px;
+        left: 50%;
+        width: 76px;
+        padding: 35px 0;
+        align-items: center;
+        justify-content: space-between;
+        transform: translateX(-50%);
+    }
+
+    .page-jeu .classeur-anneaux::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 25px;
+        transform: translateX(-50%);
+        border-radius: 12px;
+
+        background: linear-gradient(
+            90deg,
+            #302032,
+            #a398ad,
+            #fff3ff,
+            #746079,
+            #241429
+        );
+
+        box-shadow: 0 0 12px #000000;
+    }
+
+    /* ANNEAUX PLUS EPAIS */
+
+    .page-jeu .classeur-anneaux span {
+        position: relative;
+        z-index: 1;
+        width: 70px;
+        height: 27px;
+
+        border: 7px solid #aaa0b5;
+        border-top-color: #fff5ff;
+        border-bottom-color: #75647d;
+
+        box-shadow:
+            0 5px 8px #00000090,
+            inset 0 2px 3px #00000080;
+    }
+
+    /* INTERCALAIRES REPARTIS SUR LA HAUTEUR */
+
+    .page-jeu .classeur-intercalaires {
+        top: 45px;
+        bottom: 45px;
+        left: calc(100% - 3px);
+        width: 140px;
+        gap: 12px;
+    }
+
+    .page-jeu .classeur-intercalaires .intercalaire {
+        flex: 1;
+        height: auto;
+        font-size: 16px;
+        border-radius: 0 18px 18px 0;
+        box-shadow: inset 0 0 8px #ffffff15;
+        transform: none;
+    }
+
+    /* PAGINATION SOUS LE CLASSEUR */
+
+    .page-jeu .classeur-navigation {
+        position: absolute;
+        top: calc(100% + 18px);
+        left: 0;
+        right: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+}
+/* DECOR IMMERSIF DERRIERE LE CLASSEUR */
+
+.page-jeu main {
+    background-image:
+        linear-gradient(
+            rgba(14, 7, 23, 0.35),
+            rgba(14, 7, 23, 0.70)
+        ),
+        var(--fond-classeur, none);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* COULEURS DES INTERCALAIRES */
+
+.page-jeu .intercalaire[data-page="presentation"] {
+    --couleur-onglet: #e91e91;
+}
+
+.page-jeu .intercalaire[data-page="informations"] {
+    --couleur-onglet: #e87924;
+}
+
+.page-jeu .intercalaire[data-page="tutoriels"] {
+    --couleur-onglet: #8246d9;
+}
+
+.page-jeu .intercalaire[data-page="tutoriels-video"] {
+    --couleur-onglet: #2563cb;
+}
+
+.page-jeu .intercalaire[data-page="videos"] {
+    --couleur-onglet: #d32f45;
+}
+
+.page-jeu .intercalaire[data-page="avis"] {
+    --couleur-onglet: #218c60;
+}
+
+.page-jeu .classeur-intercalaires .intercalaire {
+    background: linear-gradient(
+        135deg,
+        var(--couleur-onglet),
+        #160d20
+    ) !important;
+
+    border: 2px solid var(--couleur-onglet);
+    color: white;
+}
+
+.page-jeu .classeur-intercalaires .intercalaire.actif,
+.page-jeu .classeur-intercalaires .intercalaire:hover {
+    background: var(--couleur-onglet) !important;
+    box-shadow: 0 0 18px var(--couleur-onglet);
+    color: white;
+}
+/* CLASSEUR GAMING - AFFICHAGE PLEIN ECRAN PC */
+
+@media (min-width: 1025px) and (min-height: 650px) {
+
+    .page-jeu {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Menu principal compact */
+
+    .page-jeu .header {
+        padding: 10px 5%;
+        flex-shrink: 0;
+    }
+
+    .page-jeu .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    /* Espace principal */
+
+    .page-jeu main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Suppression de la grande bannière */
+
+    .page-jeu #game-hero {
+        min-height: 0;
+        height: auto;
+        padding: 10px 5%;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 25px;
+        background: transparent !important;
+        border: none;
+        flex-shrink: 0;
+    }
+
+    .page-jeu #game-hero .back-button {
+        position: static;
+        margin: 0;
+    }
+
+    .page-jeu #game-title {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .page-jeu #game-description {
+        display: none;
+    }
+
+    /* Adaptation automatique du classeur */
+
+    .page-jeu .classeur-gaming {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        grid-template-rows: minmax(0, 1fr);
+        margin: 10px auto 65px;
+    }
+
+    .page-jeu .classeur-couverture,
+    .page-jeu .classeur-pages {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .page-jeu .classeur-couverture {
+        padding: 30px 40px;
+        overflow-y: auto;
+    }
+
+    .page-jeu #classeur-image-jeu {
+        max-height: 58%;
+        object-fit: contain;
+    }
+
+    .page-jeu .classeur-pages > .section {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* Navigation du classeur */
+
+    .page-jeu .classeur-navigation {
+        top: calc(100% + 12px);
+    }
+
+    /* Pied de page compact */
+
+    .page-jeu footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px 4%;
+        flex-shrink: 0;
+    }
+
+    .page-jeu footer img {
+        display: none;
+    }
+
+    .page-jeu footer h2 {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .page-jeu footer .social-links {
+        margin: 0;
+    }
+
+    .page-jeu footer .social-links a {
+        padding: 6px 15px;
+        font-size: 13px;
+    }
+
+    .page-jeu footer p {
+        font-size: 12px;
+        margin: 0;
+    }
+}
+/* PRESENTATION DES JEUX */
+
+/* Informations de la page gauche */
+
+.page-jeu .presentation-infos {
+    width: 100%;
+    margin: 8px 0 15px;
+    text-align: left;
+}
+
+.page-jeu .presentation-info {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e91e9170;
+    font-size: 17px;
+}
+
+.page-jeu .presentation-info span {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: normal;
+}
+
+/* Présentation et objectifs */
+
+.page-jeu #presentation-description {
+    font-size: 17px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.page-jeu #presentation > h2 {
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+}
+
+.page-jeu .presentation-objectifs {
+    margin-top: 20px;
+}
+
+.page-jeu .presentation-objectifs h3 {
+    font-size: 24px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e91e91;
+}
+
+.page-jeu #presentation-objectifs {
+    padding-left: 25px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.page-jeu #presentation-objectifs li::marker {
+    color: #e91e91;
+}
+
+/* Encadrés Genre et Modes de jeu */
+
+.page-jeu .presentation-caracteristiques {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.page-jeu .presentation-carte {
+    background: linear-gradient(135deg, #451447, #21102e);
+    border: 1px solid #e91e91;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.page-jeu .presentation-carte h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+    color: white;
+}
+
+.page-jeu .presentation-carte p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e5dcef;
+}
+
+/* Optimisation sur PC */
+
+@media (min-width: 1025px) {
+
+    .page-jeu #classeur-image-jeu {
+        height: clamp(150px, 27dvh, 250px);
+        max-height: none;
+        object-fit: contain;
+        flex-shrink: 0;
+        margin-bottom: 5px !important;
+    }
+
+    .page-jeu #classeur-titre {
+        font-size: clamp(26px, 2.5vw, 36px);
+        margin: 10px 0;
+    }
+
+}
+
+/* Adaptation sur téléphone */
+
+@media (max-width: 600px) {
+
+    .page-jeu .presentation-caracteristiques {
+        grid-template-columns: 1fr;
+    }
+
+    .page-jeu .presentation-info,
+    .page-jeu .presentation-info span {
+        font-size: 14px;
+    }
+
+}
+/* ENCADRE DES PRIX STEAM */
+
+.page-jeu .prix-steam {
+    width: 100%;
+    flex-shrink: 0;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #1b3856, #101b30);
+    border: 2px solid #428bce;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #428bce25;
+    text-align: center;
+}
+
+.page-jeu .prix-steam h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin: 0 0 3px;
+}
+
+.page-jeu .steam-tarifs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-jeu #steam-prix-actuel {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.page-jeu #steam-prix-initial {
+    font-size: 16px;
+    color: #b6c4d6;
+}
+
+.page-jeu #steam-reduction {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: normal;
+    color: #ffffff;
+    background: #245c40;
+    padding: 3px 9px;
+    border-radius: 5px;
+}
+
+.page-jeu #steam-statut {
+    font-size: 12px;
+    color: #b9d1e8;
+    letter-spacing: normal;
+    line-height: 1.4;
+}
+
+.page-jeu #steam-actualisation {
+    font-size: 11px;
+    color: #a7b9cd;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+/* AJUSTEMENT DE LA PRESENTATION SUR PC */
+
+@media (min-width: 1025px) {
+
+    .page-jeu #classeur-image-jeu {
+        height: clamp(130px, 24dvh, 225px);
+    }
+
+    .page-jeu #classeur-titre {
+        margin: 6px 0 !important;
+        line-height: 1.2;
+    }
+
+    .page-jeu .presentation-infos {
+        margin: 4px 0 12px;
+    }
+
+    .page-jeu .presentation-info {
+        padding: 8px 0;
+    }
+
+    .page-jeu .classeur-couverture {
+        scrollbar-width: thin;
+        scrollbar-color: #9146ff transparent;
+    }
+
+}
+/* VISIONNEUSE DES PLANS */
+
+#map-plan {
+    cursor: zoom-in;
+}
+
+#agrandir-plan {
+    display: block;
+    margin: 15px auto 0;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #9146ff, #e91e91);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#visionneuse-plan {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: #100b19;
+    color: white;
+}
+
+#visionneuse-plan[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+#visionneuse-plan::backdrop {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.visionneuse-commandes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: #1c1329;
+    border-bottom: 1px solid #9146ff;
+}
+
+.visionneuse-commandes button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #9146ff;
+    border-radius: 8px;
+    background: #321b49;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.visionneuse-commandes button:hover {
+    background: #9146ff;
+}
+
+#plan-niveau-zoom {
+    min-width: 60px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#plan-fermer {
+    margin-left: auto;
+    background: #a71e60;
+}
+
+#visionneuse-zone {
+    overflow: auto;
+    padding: 12px;
+    min-height: 0;
+    min-width: 0;
+    overscroll-behavior: contain;
+    cursor: grab;
+}
+
+#plan-agrandi {
+    display: block;
+    max-width: none;
+    height: auto;
+    margin: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body:has(#visionneuse-plan[open]) {
+    overflow: hidden;
+}
+/* BOUTON ACTUALISATION PRIX STEAM */
+
+#actualiser-prix-steam:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 15px;
+    background: linear-gradient(135deg, #244c70, #14283f);
+    border: 1px solid #428bce;
+    border-radius: 7px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#actualiser-prix-steam:hover {
+    background: #326b9a;
+}
+
+#actualiser-prix-steam:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#actualiser-prix-steam[hidden] {
+    display: none !important;
+}
+
+#steam-message {
+    color: #b9d1e8;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: normal;
+    margin: 0;
+}
+
+#steam-message:not(:empty) {
+    margin-top: 5px;
+}

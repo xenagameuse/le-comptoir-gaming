@@ -97,9 +97,36 @@
 
             <div class="map-plan-container">
 
-                <img id="map-plan" alt="Plan détaillé de la map">
+    <img id="map-plan" alt="Plan détaillé de la map">
 
-            </div>
+    <button type="button" id="agrandir-plan">
+        🔍 Agrandir le plan
+    </button>
+
+</div>
+
+<dialog id="visionneuse-plan" aria-label="Plan détaillé">
+
+    <div class="visionneuse-commandes">
+
+        <button type="button" id="plan-zoom-moins">−</button>
+
+        <span id="plan-niveau-zoom">100 %</span>
+
+        <button type="button" id="plan-zoom-plus">+</button>
+
+        <button type="button" id="plan-fermer"
+                aria-label="Fermer le plan">✕</button>
+
+    </div>
+
+    <div id="visionneuse-zone">
+
+        <img id="plan-agrandi" alt="Plan détaillé agrandi">
+
+    </div>
+
+</dialog>
 
         </section>
 

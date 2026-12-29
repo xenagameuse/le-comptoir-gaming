@@ -285,7 +285,39 @@
 
     <label for="jeu-description">Description du jeu *</label>
     <textarea id="jeu-description" rows="4" required></textarea>
+    <h3>Présentation détaillée du jeu</h3>
 
+<label for="jeu-developpeur">Développeur</label>
+<input type="text" id="jeu-developpeur"
+       placeholder="Nom du studio">
+
+<label for="jeu-date-sortie">Date de sortie</label>
+<input type="date" id="jeu-date-sortie">
+
+<label for="jeu-presentation">Présentation détaillée</label>
+<textarea id="jeu-presentation" rows="6"
+          placeholder="Présentez le jeu"></textarea>
+
+<label for="jeu-objectifs">Objectifs du jeu</label>
+<textarea id="jeu-objectifs" rows="5"
+          placeholder="Un objectif par ligne"></textarea>
+
+<label for="jeu-genre">Genre du jeu</label>
+<input type="text" id="jeu-genre"
+       placeholder="Ex : Simulation, aventure">
+
+<label for="jeu-modes">Modes de jeu</label>
+<input type="text" id="jeu-modes"
+       placeholder="Ex : Solo, coopération">
+<label for="jeu-steam-id">Identifiant Steam (App ID)</label>
+
+<input type="number" id="jeu-steam-id"
+       min="1" step="1"
+       placeholder="Identifiant numérique du jeu">
+
+<small>
+    Laisser vide si le jeu n'est pas disponible sur Steam.
+</small>
     
 <label for="jeu-categorie">Catégorie du jeu *</label>
 <select id="jeu-categorie" required>

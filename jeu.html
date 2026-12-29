@@ -14,7 +14,7 @@
 <script src="statistiques.js" defer></script>
 </head>
 
-<body>
+<body class="page-jeu">
 
     <header class="header">
 
@@ -57,16 +57,59 @@
         <!-- CLASSEUR GAMING INTERACTIF -->
 
 <div class="classeur-gaming" id="classeur-gaming">
+    <div class="classeur-coins" aria-hidden="true">
+    <span class="coin haut-gauche"></span>
+    <span class="coin haut-droite"></span>
+    <span class="coin bas-gauche"></span>
+    <span class="coin bas-droite"></span>
+</div>
 
     <div class="classeur-couverture">
 
-        <img src="assets/logo.png" alt="Xena & Narko">
+        <img id="classeur-image-jeu"
+     src="assets/logo.png"
+     alt="Illustration du jeu">
 
-        <span>LE COMPTOIR GAMING</span>
+<h2 id="classeur-titre">Le classeur du joueur</h2>
+<div class="presentation-infos">
 
-        <h2 id="classeur-titre">Le classeur du joueur</h2>
+    <div class="presentation-info">
+        <strong>Développeur</strong>
+        <span id="presentation-developpeur">Non renseigné</span>
+    </div>
 
-        <p>GUIDES • VIDÉOS • ACTUALITÉS • AVIS</p>
+    <div class="presentation-info">
+        <strong>Date de sortie</strong>
+        <span id="presentation-date-sortie">Non renseignée</span>
+    </div>
+
+</div>
+<div id="bloc-prix-steam" class="prix-steam">
+
+    <h3>Prix Steam</h3>
+
+    <div class="steam-tarifs">
+
+        <del id="steam-prix-initial" hidden></del>
+
+        <strong id="steam-prix-actuel">
+            Prix non renseigné
+        </strong>
+
+        <span id="steam-reduction" hidden></span>
+
+    </div>
+
+    <p id="steam-statut"></p>
+
+    <p id="steam-actualisation"></p>
+    <button type="button" id="actualiser-prix-steam" hidden>
+    🔄 Actualiser le prix
+</button>
+
+<p id="steam-message" role="status"></p>
+
+</div>
         <div id="sommaire-entites-integre" hidden>
 
     <h2>Guide des Entités</h2>
@@ -94,29 +137,67 @@
 
     <nav class="classeur-intercalaires">
 
-        <button type="button" class="intercalaire actif"
-                data-page="tutoriels">
-            📚 Tutoriels &amp; astuces
-        </button>
+    <button type="button" class="intercalaire actif"
+            data-page="presentation">
+        Présentation
+    </button>
 
-        <button type="button" class="intercalaire"
-                data-page="videos">
-            🎬 Nos vidéos YouTube
-        </button>
+    <button type="button" class="intercalaire"
+            data-page="informations">
+        Actualités
+    </button>
 
-        <button type="button" class="intercalaire"
-                data-page="informations">
-            📰 Informations &amp; actualités
-        </button>
+    <button type="button" class="intercalaire"
+            data-page="tutoriels">
+        Guides
+    </button>
 
-        <button type="button" class="intercalaire"
-                data-page="avis">
-            ⭐ Avis &amp; évaluations
-        </button>
+    <button type="button" class="intercalaire"
+            data-page="tutoriels-video">
+        Tutoriels
+    </button>
 
-    </nav>
+    <button type="button" class="intercalaire"
+            data-page="videos">
+        Vidéos
+    </button>
+
+    <button type="button" class="intercalaire"
+            data-page="avis">
+        Évaluations
+    </button>
+
+</nav>
 
     <div class="classeur-pages" id="classeur-pages">
+        <section id="presentation" class="section">
+
+    <h2>Présentation du jeu</h2>
+
+    <p id="presentation-description"></p>
+    <div class="presentation-objectifs">
+
+    <h3>Objectifs</h3>
+
+    <ul id="presentation-objectifs"></ul>
+
+</div>
+
+<div class="presentation-caracteristiques">
+
+    <div class="presentation-carte">
+        <h3>Genre</h3>
+        <p id="presentation-genre">Non renseigné</p>
+    </div>
+
+    <div class="presentation-carte">
+        <h3>Modes de jeu</h3>
+        <p id="presentation-modes">Non renseignés</p>
+    </div>
+
+</div>
+
+</section>
 
         <section id="tutoriels" class="section">
 
@@ -132,6 +213,15 @@
 
         </section>
 
+        <section id="tutoriels-video" class="section">
+
+    <h2>Tutoriels et astuces</h2>
+
+    <div id="liste-tutoriels-video" class="games-grid">
+        <p>Les tutoriels seront bientôt disponibles.</p>
+    </div>
+
+</section>
         <section id="videos" class="section">
 
             <h2>🎬 Nos vidéos YouTube</h2>
@@ -358,15 +448,33 @@
 
     </main>
 
-    <footer>
+    <footer id="reseaux">
 
         <img src="assets/logo.png" alt="Xena & Narko">
 
         <h2>Rejoins notre communauté</h2>
 
         <div class="social-links">
-            <a href="index.html#reseaux">Nos réseaux sociaux</a>
-        </div>
+    <a href="https://www.twitch.tv/xena_narko"
+       target="_blank" rel="noopener noreferrer">
+        Twitch
+    </a>
+
+    <a href="https://www.youtube.com/@Xena_Narko"
+       target="_blank" rel="noopener noreferrer">
+        YouTube
+    </a>
+
+    <a href="https://www.tiktok.com/@xenanarko?lang=fr"
+       target="_blank" rel="noopener noreferrer">
+        TikTok
+    </a>
+
+    <a href="https://discord.gg/am47E2v"
+       target="_blank" rel="noopener noreferrer">
+        Discord
+    </a>
+</div>
 
         <p>© 2026 Le Comptoir Gaming Xena & Narko</p>
 

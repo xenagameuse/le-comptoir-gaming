@@ -136,9 +136,335 @@ if (gameHero) {
             jeuSelectionne.nom;
 
         document.getElementById("game-description").textContent =
-            jeuSelectionne.description;
+    jeuSelectionne.description;
 
-        gameHero.style.backgroundImage = `
+/* INFORMATIONS DE PRESENTATION DU JEU */
+
+function renseignerPresentation(id, valeur) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = valeur || "Non renseigné";
+    }
+}
+
+renseignerPresentation(
+    "presentation-description",
+    jeuSelectionne.presentation ||
+    jeuSelectionne.description ||
+    "Présentation bientôt disponible."
+);
+
+renseignerPresentation(
+    "presentation-developpeur",
+    jeuSelectionne.developpeur
+);
+
+renseignerPresentation(
+    "presentation-date-sortie",
+    jeuSelectionne.date_sortie
+        ? new Date(jeuSelectionne.date_sortie)
+            .toLocaleDateString("fr-FR", {
+                timeZone: "UTC"
+            })
+        : "Non renseignée"
+);
+
+renseignerPresentation(
+    "presentation-genre",
+    jeuSelectionne.genre
+);
+
+renseignerPresentation(
+    "presentation-modes",
+    jeuSelectionne.modes_jeu
+);
+
+/* LISTE DES OBJECTIFS */
+
+const listeObjectifs =
+    document.getElementById("presentation-objectifs");
+
+if (listeObjectifs) {
+
+    listeObjectifs.replaceChildren();
+
+    const objectifs = (
+        jeuSelectionne.objectifs ||
+        "Objectifs bientôt disponibles."
+    ).split("\n");
+
+    objectifs.forEach(objectif => {
+
+        if (objectif.trim()) {
+            const ligne = document.createElement("li");
+            ligne.textContent = objectif.trim();
+            listeObjectifs.appendChild(ligne);
+        }
+
+    });
+
+}
+/* ILLUSTRATION ET TITRE DU CLASSEUR */
+
+/* AFFICHAGE DU PRIX STEAM */
+
+
+async function chargerPrixSteam(appId) {
+
+    const bloc = document.getElementById("bloc-prix-steam");
+
+    if (!bloc) return;
+
+    const actuel = document.getElementById("steam-prix-actuel");
+    const initial = document.getElementById("steam-prix-initial");
+    const reduction = document.getElementById("steam-reduction");
+    const statut = document.getElementById("steam-statut");
+    const actualisation = document.getElementById("steam-actualisation");
+    const bouton = document.getElementById("actualiser-prix-steam");
+    const message = document.getElementById("steam-message");
+
+    initial.hidden = true;
+    reduction.hidden = true;
+
+    if (!appId) {
+        actuel.textContent = "Prix non renseigné";
+        bouton.hidden = true;
+        return;
+    }
+
+    bouton.hidden = false;
+    bouton.disabled = true;
+
+    let dernierPrix = null;
+
+    const formatPrix = new Intl.NumberFormat("fr-FR", {
+        style: "currency",
+        currency: "EUR"
+    });
+
+    function afficherPrix(prix) {
+
+        if (!prix || !Number.isFinite(Date.parse(prix.actualisation))) {
+            return false;
+        }
+
+        if (prix.statut !== "prix_verifie" &&
+            prix.statut !== "prix_non_renseigne") {
+            return false;
+        }
+
+        if (prix.statut === "prix_verifie" &&
+            (!Number.isFinite(prix.prix_actuel) ||
+             !Number.isFinite(prix.prix_initial) ||
+             prix.devise !== "EUR")) {
+            return false;
+        }
+
+        if (
+            dernierPrix &&
+            Date.parse(prix.actualisation) <
+            Date.parse(dernierPrix.actualisation)
+        ) {
+            return false;
+        }
+
+        dernierPrix = prix;
+
+        initial.hidden = true;
+        reduction.hidden = true;
+
+        if (prix.statut === "prix_verifie") {
+
+            actuel.textContent = formatPrix.format(prix.prix_actuel);
+
+            if (prix.reduction > 0) {
+
+                initial.textContent = formatPrix.format(prix.prix_initial);
+                reduction.textContent = `-${prix.reduction} %`;
+
+                initial.hidden = false;
+                reduction.hidden = false;
+            }
+
+            statut.textContent = "Prix relevé sur Steam";
+
+        } else {
+
+            actuel.textContent = "Prix non renseigné";
+            statut.textContent = "Aucun tarif disponible";
+
+        }
+
+        actualisation.textContent =
+            "Dernière vérification : " +
+            new Date(prix.actualisation).toLocaleString("fr-FR", {
+                timeZone: "Europe/Paris"
+            });
+
+        const anciennete =
+            Date.now() - Date.parse(prix.actualisation);
+
+        if (anciennete > 6 * 60 * 60 * 1000) {
+            statut.textContent += " — Donnée ancienne";
+        }
+
+        return true;
+    }
+
+    /* CHARGEMENT AUTOMATIQUE ET CACHE */
+
+    actuel.textContent = "Chargement...";
+
+    try {
+
+        const resultats = await Promise.allSettled([
+
+            fetch(
+                "https://raw.githubusercontent.com/xenagameuse/le-comptoir-gaming/main/data/prix-steam.json",
+                { cache: "no-store" }
+            ).then(async (reponse) => {
+
+                if (!reponse.ok) throw new Error();
+
+                const donnees = await reponse.json();
+
+                return donnees[String(appId)];
+            }),
+
+            supabaseClient
+                .from("cache_prix_steam")
+                .select("donnees")
+                .eq("app_id", appId)
+                .maybeSingle()
+                .then(({ data, error }) => {
+
+                    if (error) throw error;
+
+                    return data?.donnees;
+                })
+
+        ]);
+
+        resultats.forEach(resultat => {
+
+            if (resultat.status === "fulfilled") {
+                afficherPrix(resultat.value);
+            }
+
+        });
+
+    } finally {
+
+        if (!dernierPrix) {
+            actuel.textContent = "Prix non vérifié";
+        }
+
+        bouton.disabled = false;
+    }
+
+    /* ACTUALISATION MANUELLE */
+
+    bouton.addEventListener("click", async () => {
+
+        bouton.disabled = true;
+        bouton.textContent = "Actualisation...";
+        message.textContent = "";
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.functions.invoke(
+                    "actualiser-prix-steam",
+                    {
+                        body: {
+                            app_id: Number(appId)
+                        }
+                    }
+                );
+
+            if (error) throw error;
+
+            if (!data?.prix) {
+
+                message.textContent =
+                    "Actualisation récente. Réessaie dans quelques minutes.";
+
+            } else {
+
+                const affiche = afficherPrix(data.prix);
+
+                if (!affiche) {
+
+                    message.textContent =
+                        "Aucune donnée plus récente.";
+
+                } else {
+
+                    message.textContent =
+                        data.source === "cache"
+                            ? "✓ Dernier tarif enregistré"
+                            : "✓ Prix actualisé";
+
+                }
+
+            }
+
+        } catch {
+
+            message.textContent =
+                "Actualisation indisponible. Réessaie plus tard.";
+
+        } finally {
+
+            bouton.disabled = false;
+            bouton.textContent = "🔄 Actualiser le prix";
+
+        }
+
+    });
+
+}
+chargerPrixSteam(jeuSelectionne.steam_app_id);
+const imageClasseur =
+    document.getElementById("classeur-image-jeu");
+
+if (imageClasseur) {
+    imageClasseur.src =
+        jeuSelectionne.image || "assets/logo.png";
+
+    imageClasseur.alt = jeuSelectionne.nom;
+}
+
+const titreClasseurJeu =
+    document.getElementById("classeur-titre");
+
+if (titreClasseurJeu) {
+    titreClasseurJeu.textContent = jeuSelectionne.nom;
+}
+/* FOND IMMERSIF DU CLASSEUR */
+
+const fondsClasseur = {
+    "horreur": "assets/accueil/horreur.png",
+    "simulation": "assets/accueil/simulation.png",
+    "sport": "assets/accueil/sport.png",
+    "survie": "assets/accueil/survie.png",
+    "action-aventure": "assets/accueil/aventure.png",
+    "gestion-strategie": "assets/accueil/gestion-strategie.png",
+    "course": "assets/accueil/course.png",
+    "detente": "assets/accueil/detente.png",
+    "autres-jeux": "assets/accueil/autres-jeux.png"
+};
+
+const fondClasseur =
+    fondsClasseur[jeuSelectionne.categorie_id]
+    || "assets/accueil/fond-accueil.png";
+
+document.body.style.setProperty(
+    "--fond-classeur",
+    `url("${fondClasseur}")`
+);        
+gameHero.style.backgroundImage = `
             linear-gradient(
                 to top,
                 rgba(13, 9, 21, 0.98),
@@ -839,7 +1165,16 @@ document.getElementById("form-notation")
     const intercalaires = Array.from(
         classeur.querySelectorAll(".intercalaire")
     );
+/* ORDRE DES CHAPITRES SELON LES INTERCALAIRES */
 
+const ordreChapitres = intercalaires.map(
+    onglet => onglet.dataset.page
+);
+
+chapitres.sort((a, b) =>
+    ordreChapitres.indexOf(a.id) -
+    ordreChapitres.indexOf(b.id)
+);
     const precedent = document.getElementById("page-precedente");
     const suivant = document.getElementById("page-suivante");
     const pagination = document.getElementById("classeur-pagination");
@@ -854,7 +1189,7 @@ document.getElementById("form-notation")
     /* CHARGEMENT DES VIDEOS YOUTUBE */
 
 const listeVideos = document.getElementById("liste-videos");
-const listeTutos = document.getElementById("liste-tutoriels");
+const listeTutos = document.getElementById("liste-tutoriels-video");
 const jeuActuel = new URLSearchParams(window.location.search).get("id");
 
 function creerFeuillesVideos(videos, conteneur) {
@@ -2055,4 +2390,137 @@ if (nombreVotes) {
     });
 
 })();
+})();
+/* VISIONNEUSE INTERACTIVE DES MAPS */
+
+(() => {
+
+    function initialiserVisionneusePlan() {
+
+        const plan = document.getElementById("map-plan");
+        const visionneuse = document.getElementById("visionneuse-plan");
+
+        if (!plan || !visionneuse) return;
+
+        const image = document.getElementById("plan-agrandi");
+        const zone = document.getElementById("visionneuse-zone");
+        const niveau = document.getElementById("plan-niveau-zoom");
+        const plus = document.getElementById("plan-zoom-plus");
+        const moins = document.getElementById("plan-zoom-moins");
+
+        let zoom = 1;
+
+        function appliquerZoom() {
+
+            if (!image.naturalWidth) return;
+
+            const largeurDisponible = Math.max(1, zone.clientWidth - 24);
+            const hauteurDisponible = Math.max(1, zone.clientHeight - 24);
+
+            const largeurInitiale = Math.min(
+                largeurDisponible,
+                hauteurDisponible * image.naturalWidth / image.naturalHeight
+            );
+
+            image.style.width = `${largeurInitiale * zoom}px`;
+
+            niveau.textContent = `${Math.round(zoom * 100)} %`;
+
+            moins.disabled = zoom <= 1;
+            plus.disabled = zoom >= 5;
+        }
+
+        function ouvrirPlan() {
+
+            if (!plan.getAttribute("src") || visionneuse.open) return;
+
+            zoom = 1;
+
+            visionneuse.showModal();
+
+            image.src = plan.currentSrc || plan.src;
+
+            appliquerZoom();
+
+            zone.scrollLeft = 0;
+            zone.scrollTop = 0;
+        }
+
+        image.addEventListener("load", appliquerZoom);
+
+        plan.addEventListener("click", ouvrirPlan);
+
+        document.getElementById("agrandir-plan")
+            .addEventListener("click", ouvrirPlan);
+
+        document.getElementById("plan-fermer")
+            .addEventListener("click", () => visionneuse.close());
+
+        plus.addEventListener("click", () => {
+            zoom = Math.min(5, zoom + 0.5);
+            appliquerZoom();
+        });
+
+        moins.addEventListener("click", () => {
+            zoom = Math.max(1, zoom - 0.5);
+            appliquerZoom();
+        });
+
+        window.addEventListener("resize", () => {
+            if (visionneuse.open) appliquerZoom();
+        });
+
+        /* DEPLACEMENT DU PLAN A LA SOURIS */
+
+        let deplacement = false;
+        let xDepart, yDepart, scrollX, scrollY;
+
+        zone.addEventListener("pointerdown", (event) => {
+
+            if (event.pointerType !== "mouse" ||
+                event.button !== 0 ||
+                event.target !== image) return;
+
+            deplacement = true;
+
+            xDepart = event.clientX;
+            yDepart = event.clientY;
+
+            scrollX = zone.scrollLeft;
+            scrollY = zone.scrollTop;
+
+            zone.setPointerCapture(event.pointerId);
+            zone.style.cursor = "grabbing";
+
+            event.preventDefault();
+        });
+
+        zone.addEventListener("pointermove", (event) => {
+
+            if (!deplacement) return;
+
+            zone.scrollLeft = scrollX - (event.clientX - xDepart);
+            zone.scrollTop = scrollY - (event.clientY - yDepart);
+        });
+
+        function arreterDeplacement() {
+            deplacement = false;
+            zone.style.cursor = "grab";
+        }
+
+        zone.addEventListener("pointerup", arreterDeplacement);
+        zone.addEventListener("pointercancel", arreterDeplacement);
+        zone.addEventListener("lostpointercapture", arreterDeplacement);
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiserVisionneusePlan
+        );
+    } else {
+        initialiserVisionneusePlan();
+    }
+
 })();

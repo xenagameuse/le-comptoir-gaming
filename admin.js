@@ -1038,7 +1038,16 @@ const donnees = {
     description: description,
     image: image,
     studio: studio,
-    categorie_id: categorie_id
+    categorie_id: categorie_id,
+
+    developpeur: document.getElementById("jeu-developpeur").value.trim() || null,
+    date_sortie: document.getElementById("jeu-date-sortie").value || null,
+    presentation: document.getElementById("jeu-presentation").value.trim() || null,
+    objectifs: document.getElementById("jeu-objectifs").value.trim() || null,
+    genre: document.getElementById("jeu-genre").value.trim() || null,
+    modes_jeu: document.getElementById("jeu-modes").value.trim() || null,
+
+steam_app_id: document.getElementById("jeu-steam-id").value || null
 };
 
 
@@ -1065,7 +1074,7 @@ const donnees = {
         apercuImageJeu.hidden = true;
         apercuImageJeu.removeAttribute("src");
         boutonAjouterJeu.hidden = false;
-
+await chargerJeuxAdmin();
     } catch (erreur) {
         console.error("Erreur enregistrement du jeu :", erreur);
         alert("Erreur : " + erreur.message);
@@ -2001,6 +2010,25 @@ carte.querySelector(".modifier-jeu").addEventListener("click", () => {
 
     document.getElementById("jeu-description").value =
         jeu.description;
+        document.getElementById("jeu-developpeur").value =
+    jeu.developpeur || "";
+
+document.getElementById("jeu-date-sortie").value =
+    jeu.date_sortie || "";
+
+document.getElementById("jeu-presentation").value =
+    jeu.presentation || "";
+
+document.getElementById("jeu-objectifs").value =
+    jeu.objectifs || "";
+
+document.getElementById("jeu-genre").value =
+    jeu.genre || "";
+
+document.getElementById("jeu-modes").value =
+    jeu.modes_jeu || "";
+    document.getElementById("jeu-steam-id").value =
+    jeu.steam_app_id || "";
 
     document.getElementById("jeu-studio").value =
         jeu.studio || "";
