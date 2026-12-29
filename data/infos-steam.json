@@ -190,5 +190,27 @@
         "source": "Steam"
       }
     ]
+  },
+  "4488930": {
+    "infos": {
+      "developpeur": "EdenStudio",
+      "editeur": "EdenStudio",
+      "date_sortie": "16 avr. 2026",
+      "genre": "Indépendant, Simulation",
+      "modes_jeu": "Solo, Multijoueur, Cooperation",
+      "plateformes": "windows"
+    },
+    "actualites": []
+  },
+  "5166370": {
+    "infos": {
+      "developpeur": "Cropstone Studio",
+      "editeur": "Bewolba Studios",
+      "date_sortie": "17 déc. 2026",
+      "genre": "Occasionnel, Indépendant, Simulation, Accès anticipé",
+      "modes_jeu": "Solo",
+      "plateformes": "windows"
+    },
+    "actualites": []
   }
 }
