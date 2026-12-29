@@ -425,6 +425,54 @@ async function chargerPrixSteam(appId) {
     });
 
 }
+/* INFORMATIONS AUTOMATIQUES STEAM */
+
+if (jeuSelectionne.steam_app_id) {
+
+    fetch(
+        "https://raw.githubusercontent.com/xenagameuse/le-comptoir-gaming/main/data/infos-steam.json",
+        { cache: "no-store" }
+    )
+    .then(reponse => {
+        if (!reponse.ok) {
+            throw new Error("Informations Steam indisponibles");
+        }
+
+        return reponse.json();
+    })
+    .then(donnees => {
+
+        const infos =
+            donnees[jeuSelectionne.steam_app_id]?.infos;
+
+        if (!infos) return;
+
+        const champs = [
+            ["presentation-developpeur", "developpeur"],
+            ["presentation-date-sortie", "date_sortie"],
+            ["presentation-genre", "genre"],
+            ["presentation-modes", "modes_jeu"]
+        ];
+
+        champs.forEach(([id, champ]) => {
+
+            const element = document.getElementById(id);
+
+            if (
+                element &&
+                !String(jeuSelectionne[champ] ?? "").trim() &&
+                infos[champ]
+            ) {
+                element.textContent = infos[champ];
+            }
+
+        });
+
+    })
+    .catch(erreur => {
+        console.warn("Informations Steam :", erreur);
+    });
+}
 chargerPrixSteam(jeuSelectionne.steam_app_id);
 const imageClasseur =
     document.getElementById("classeur-image-jeu");
@@ -1284,6 +1332,114 @@ if (listeVideos && jeuActuel) {
 }
     /* CREATION DES FEUILLES */
 
+    /* ACTUALITES AUTOMATIQUES STEAM */
+
+const listeActualitesSteam =
+    document.getElementById("liste-informations");
+
+const idJeuActualites =
+    new URLSearchParams(window.location.search).get("id");
+
+if (listeActualitesSteam && idJeuActualites) {
+
+    try {
+
+        const { data: jeuActualites, error } =
+            await supabaseClient
+                .from("jeux")
+                .select("steam_app_id, steam_actualites_actives")
+                .eq("id", idJeuActualites)
+                .maybeSingle();
+
+        if (error) throw error;
+
+        if (
+            jeuActualites?.steam_app_id &&
+            jeuActualites.steam_actualites_actives
+        ) {
+
+            const reponse = await fetch(
+                "https://raw.githubusercontent.com/xenagameuse/le-comptoir-gaming/main/data/infos-steam.json",
+                { cache: "no-store" }
+            );
+
+            if (!reponse.ok) {
+                throw new Error("Actualites indisponibles");
+            }
+
+            const donnees = await reponse.json();
+
+            const actualites =
+                donnees[jeuActualites.steam_app_id]?.actualites || [];
+
+            listeActualitesSteam.replaceChildren();
+
+            if (actualites.length) {
+
+                listeActualitesSteam.classList.add("games-grid");
+
+                actualites.sort((a, b) => b.date - a.date);
+
+                for (let i = 0; i < actualites.length; i += 3) {
+
+                    const feuille = document.createElement("article");
+
+                    feuille.className =
+                        "game-card feuille-actualites";
+
+                    actualites.slice(i, i + 3).forEach(actualite => {
+
+                        const carte = document.createElement("div");
+
+                        carte.className = "carte-actualite-steam";
+
+                        const date = document.createElement("p");
+
+                        date.className = "date-actualite-steam";
+
+                        date.textContent =
+                            new Date(actualite.date * 1000)
+                                .toLocaleDateString("fr-FR");
+
+                        const titre = document.createElement("h3");
+
+                        titre.textContent = actualite.titre;
+
+                        const source = document.createElement("p");
+
+                        source.className = "source-actualite-steam";
+
+                        source.textContent = "Annonce officielle Steam";
+
+                        carte.append(date, titre, source);
+
+                        feuille.appendChild(carte);
+
+                    });
+
+                    listeActualitesSteam.appendChild(feuille);
+
+                }
+
+            } else {
+
+                listeActualitesSteam.textContent =
+                    "Aucune actualité disponible pour le moment.";
+
+            }
+
+        }
+
+    } catch (erreur) {
+
+        console.warn("Actualités Steam :", erreur);
+
+        listeActualitesSteam.textContent =
+            "Les actualités sont temporairement indisponibles.";
+
+    }
+
+}
     const feuilles = [];
 
     chapitres.forEach((chapitre, indexChapitre) => {

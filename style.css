@@ -3968,3 +3968,64 @@ body:has(#visionneuse-plan[open]) {
 #steam-message:not(:empty) {
     margin-top: 5px;
 }
+/* ESPACEMENT DU BLOC STEAM SUR PC */
+
+@media (min-width: 1025px) {
+
+    .page-jeu #classeur-image-jeu {
+        height: clamp(110px, 22dvh, 205px);
+    }
+
+    .page-jeu .presentation-info {
+        padding: 6px 0;
+    }
+
+}
+/* ACTUALITES STEAM DU CLASSEUR */
+
+#classeur-gaming .feuille-actualites {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    height: auto;
+    gap: 14px;
+}
+
+.carte-actualite-steam {
+    background: linear-gradient(135deg, #26152f, #191426);
+    border: 1px solid #ff912e70;
+    border-left: 4px solid #ff912e;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.date-actualite-steam {
+    color: #ffad63;
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.carte-actualite-steam h3 {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.source-actualite-steam {
+    color: #b7acc7;
+    font-size: 12px;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .carte-actualite-steam {
+        padding: 12px;
+    }
+
+    .carte-actualite-steam h3 {
+        font-size: 15px;
+    }
+}
