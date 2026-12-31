@@ -142,6 +142,12 @@
     },
     "actualites": [
       {
+        "id": "1852363463780506",
+        "titre": "Update 0.3.5: paint whole cars",
+        "date": 1798687799,
+        "source": "Steam"
+      },
+      {
         "id": "1852363463762066",
         "titre": "Update 0.3: Brazilian Portuguese and smoother long games",
         "date": 1798189652,
