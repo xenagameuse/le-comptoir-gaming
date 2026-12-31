@@ -5,7 +5,7 @@
     "prix_actuel": 8.2,
     "reduction": 20,
     "devise": "EUR",
-    "actualisation": "2026-12-31T13:13:20.808208+00:00"
+    "actualisation": "2026-12-31T15:04:03.627477+00:00"
   },
   "5166370": {
     "statut": "prix_verifie",
@@ -13,7 +13,7 @@
     "prix_actuel": 9.99,
     "reduction": 20,
     "devise": "EUR",
-    "actualisation": "2026-12-31T13:13:22.942606+00:00"
+    "actualisation": "2026-12-31T15:04:05.839844+00:00"
   },
   "5735060": {
     "statut": "prix_verifie",
@@ -21,7 +21,7 @@
     "prix_actuel": 9.69,
     "reduction": 0,
     "devise": "EUR",
-    "actualisation": "2026-12-31T13:13:25.120746+00:00"
+    "actualisation": "2026-12-31T15:04:08.050704+00:00"
   },
   "739630": {
     "statut": "prix_verifie",
@@ -29,6 +29,6 @@
     "prix_actuel": 13.29,
     "reduction": 30,
     "devise": "EUR",
-    "actualisation": "2026-12-31T13:13:27.286575+00:00"
+    "actualisation": "2026-12-31T15:04:10.198393+00:00"
   }
 }
